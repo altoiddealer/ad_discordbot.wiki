@@ -1,4 +1,5 @@
-| Command                                                 | Description                                                  |
+## General Commands
+|  |                                            |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | **/helpmenu** | Presents this list of commands |
 | **/character** | Change character |
@@ -8,7 +9,8 @@
 | **/cont** | Continue the generation if the bot uses max tokens |
 | **/regen** | Reuses the same prompt to generate a new response |
 
-| Settings Commands                                                 | Description                                                  |
+## Settings Commands
+|  |                                                |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | **/imgmodel** | Change A1111 model & payload settings as defined in /ad_discordbot/dict_imgmodels.yaml    |
 | **/imgloras** |  Change preset trigger phrases with prompt adders in /ad_discordbot/dict_imgloras.yaml            |
