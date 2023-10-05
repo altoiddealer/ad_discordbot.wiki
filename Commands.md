@@ -12,8 +12,12 @@
 ## Settings Commands
 |  |                                                |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| **/imgmodel** | Change A1111 model & payload settings as defined in /ad_discordbot/dict_imgmodels.yaml    |
-| **/imgloras** |  Change preset trigger phrases with prompt adders in /ad_discordbot/dict_imgloras.yaml            |
-| **/llmcontext** | Change context as defined in /ad_discordbot/dict_llmcontexts.yaml |
-| **/llmstate** | Change state as defined in /ad_discordbot/dict_llmstates.yaml |
-| **/behavior** | Change context as defined in /ad_discordbot/dict_behaviors.yaml |
+| **/imgmodel** | Change A1111 model & payload settings as defined in **/ad_discordbot/dict_imgmodels.yaml**    |
+| **/imgloras** |  Change preset trigger phrases with prompt adders in **/ad_discordbot/dict_imgloras.yaml**            |
+| **/llmcontext** *| Change context as defined in **/ad_discordbot/dict_llmcontexts.yaml** |
+| **/llmstate** ** | Change state as defined in **/ad_discordbot/dict_llmstates.yaml**|
+| **/behavior** ** | Change context as defined in **/ad_discordbot/dict_behaviors.yaml**|
+
+\* **/llmcontext** Essentially a character change that won't switch the Name or Avatar
+
+** **/llmstate** & **/behavior** are not particularly useful as these can be set directly in your characters. These commands remain in case 
