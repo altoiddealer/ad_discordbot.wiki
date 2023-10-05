@@ -1,23 +1,22 @@
 # Installation
 
-1. Install oobabooga's text-generation-webui
-   
-2. Create a Discord bot account, invite it to your server, and note its authentication token.
-   
-   https://discordpy.readthedocs.io/en/stable/discord.html
+1. **Install oobabooga's [text-generation-webui](https://github.com/oobabooga/text-generation-webui)**
 
-4. Move "/ad_discordbot/" and "bot.py" to the directory /text-generation-webui/
-   
+2. **[Create a Discord bot account](https://discordpy.readthedocs.io/en/stable/discord.html), invite it to your server, and note its authentication toke**n.   
+
+4. Move **/ad_discordbot/** and **bot.py** into the directory **/text-generation-webui/**
+   ```
      /text-generation-webui/ad_discordbot/(included files)
    
      /text-generation-webui/bot.py
-   
-5. Run the cmd file in text-generation-webui directory (ex: cmd_windows.bat)
-   
+ 
+5. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**)
+   ```
    pip install discord
-   
+   ```
+   ```
    pip install OpenCV-Python (required for /image command)
-
+   ```
 
 # Running the bot
 
