@@ -20,15 +20,27 @@
 
 # Running the bot
 
-1. Run the cmd file in text-generation-webui directory (ex: cmd_windows.bat)
-   
+1. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**)
+   ```
    python bot.py (args)
+   ```
 
-   EXAMPLE LAUNCH COMMAND:
-   
+   **EXAMPLE LAUNCH COMMAND:**
+   ```
    python bot.py --loader exllama --model airoboros-l2-13b-gpt4-2.0-GPTQ
+   ```
+2. Use [command](https://github.com/altoiddealer/ad_discordbot/wiki/commands) **/character** to choose a character.
 
+# Getting responses from the bot
 
-   
+* @ mention the bot
 
-See included example characters for reference.
+* Use [command](https://github.com/altoiddealer/ad_discordbot/wiki/commands) **/main** to set a main channel. **The bot won't need to be @ mentioned in main channels.**
+
+* If you enclose your text in parenthesis (like this), the bot will not respond.
+
+# Getting image responses from the bot
+
+* @ mention it including a trigger phrase defined in config.py, and the bot will reply with a Stable Diffusion prompt and image based on your prompt.
+
+* Use **/image** command to use your own prompt with advanced options
