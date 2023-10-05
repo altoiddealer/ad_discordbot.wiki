@@ -12,7 +12,7 @@ This is a work in progress so bear with me.
 
 |# Features:||
 | ----------------------------------------------------- | ------------------------------------------------------------ |
-| [Custom character properties](./characters)           | Add depth/functionality to your characters           |
+| [Custom character properties](./custom-character-properties)           | Add depth/functionality to your characters           |
 | [Image Generation](./img-settings)              | Control image responses/LORAs/face swap/etc with trigger phrases           |
 | [Dynamic Context](./dynamic-context)                  | Control context, chat history, and instructs with trigger phrases     |
 | [Starboard](./starboard)                              | Send a copy of liked image to starboard channel               |
