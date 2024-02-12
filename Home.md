@@ -12,8 +12,8 @@ This is a work in progress so bear with me.
 |# Features:||
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [Custom character properties](./custom-character-properties)           | Add depth/functionality to your characters           |
-| [Image Generation](./img-settings)              | Control image responses/LORAs/face swap/etc with trigger phrases           |
-| [TTS Output](./tts-output)              | Reply in voice channel, and/or with audio file           |
 | [Tags](./tags)                  | Robust and versatile system to customize bot behavior     |
+| [TTS Output](./tts-output)              | Reply in voice channel, and/or with audio file           |
+| [Image Generation](./img-settings)              | Control image responses/LORAs/face swap/etc with trigger phrases           |
 | [Starboard](./starboard)                              | Send a copy of liked image to starboard channel               |
 | [Custom bot behaviors](./behaviors)                 | Settings beyond the character file               |
