@@ -41,6 +41,7 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 |-------------------------|---------------|----------------------------------------------------------------------------------------------------------------|----------|
 | image_response         | True/False  | If LLM's reply should include A1111 img generation                                                            | False |
 | img_censoring          | integer             | 0 = disabled / 1 = blur image / 2 = block image from being generated                                           | 0 |
+| face_swap          | string             | Filename for a face image to be used with Reactor extension. Valid file types: .png, .jpg, .txt (containing base64 string). Extension may be included or omitted from the value.                                           | None |
 | positive_prompt        | string      | Text you may want to insert relative to the matched text in the image prompt.                                  | None |
 | positive_prompt_method | string         | Relevant to 'positive_prompt'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
 | positive_prompt_prefix | string      | Insert text at the beginning of the image positive prompt                                                     | None |
