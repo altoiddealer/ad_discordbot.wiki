@@ -16,7 +16,7 @@ The bot can automatically add images to a dedicated channel when user defined cr
 
 ### You can get the channel ID by enabling Developer Mode in your discord account.
 
-### Then simply right click on the channel and "Get channel ID"
+### Then simply right click on the channel and "Copy channel ID"
 
 ---
 
