@@ -12,7 +12,6 @@ Character files can include a variety of additional parameters to avoid having t
 
 |||
 |-|-|
-| **bot description** | Optional description for **/character** command |
-| **bot emoji** | Optional icon for  **/character** command |
 | **behavior** | Definitions for general behaviors of the bot |
 | **state** | Definitions for [text-generation-webui parameters](https://github.com/oobabooga/text-generation-webui/blob/main/docs/Generation-Parameters.md) |
+| **[Tags](./tags)** | Robust and versatile system to customize the character's behavior |
