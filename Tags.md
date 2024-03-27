@@ -1,5 +1,3 @@
-# Tags
-
 The 'tags' feature is a versatile method to tailor the bot's behavior for your use case.
 
 Tags may be defined in **dict_tags.yaml** for global effect, as well as in character cards and imgmodel definitions.
