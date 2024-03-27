@@ -1,4 +1,8 @@
-# Getting TTS responses from the bot (**coqui_tts tested, others may work**)
+## Getting TTS responses from the bot
+
+**Tested: alltalk_tts, coqui_tts, silero_tts, elevenlabs_tts**
+
+---
 
 1. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
    
@@ -7,7 +11,11 @@
    pip install pynacl
    ```
 
-2. **Install your TTS extension**. Example instructions for **coqui_tts**:
+2. **Install your TTS extension**.
+
+   **Follow the specific instructions for your TTS extension!!**
+  
+   Example instructions for **coqui_tts**:
    
    **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
    
@@ -21,10 +29,10 @@
    pip install -r extensions\coqui_tts\requirements.txt
    ```
 
-3. Ensure that your bot has sufficient permissions to use the Voice channel and/or upload files
+5. Ensure that your bot has sufficient permissions to use the Voice channel and/or upload files (From your bot invite/Discord Developer portal, and your Discord server/channel settings)
 
-4. Configure **config.py** in the section **discord** > **tts_settings**
+6. Configure **config.py** in the section **discord** > **tts_settings**
 
-5. The necessary model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
+7. If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
 
-6. **Your characters can have their own settings including voices!  See example character M1nty for usage**
+8. **Your characters can have their own settings including voices!  See example character M1nty for usage**
