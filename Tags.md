@@ -1,6 +1,6 @@
-The 'tags' feature is a versatile method to tailor the bot's behavior for your use case.
+### The 'tags' feature is a versatile method to tailor the bot's behavior for your use case.
 
-Tags may be defined in **dict_tags.yaml** for global effect, as well as in character cards and imgmodel definitions.
+### Tags may be defined in **dict_tags.yaml** for global effect, as well as in character cards and imgmodel definitions.
 
 **Notes:**
 - 'trigger' key is recommended for most tags (except 'global_tag_keys' and 'tag_preset_name').
@@ -8,6 +8,8 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 - You may simplify triggers using this syntax: 'a {boy|dog}' --- the script will read this as 'a boy,a dog'
 - The behavior of tags listed higher may override ones listed lower. Sources are also prioritized: character > imgmodel > base_tags > global_base_tags
 - Valid tag keys are detailed at the end of this file and on GitHub
+
+---
 
 ## Conditional Tags
 (Relevant to both LLM gen and Img gen stages):
@@ -19,6 +21,8 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
+
+---
 
 ## Text Generation Tags
 Relevant to text generation (LLM):
@@ -39,6 +43,8 @@ Relevant to text generation (LLM):
 | save_history       | True/False        | Whether to save this interaction to history or not.                                                 | True |
 | state       | {dictionary}        | Update values for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
 | llm_param_variances       | {dictionary}        | Randomization ranges for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
+
+---
 
 ## Image Generation Tags
 Relevant to Img generation (A1111/Forge):
