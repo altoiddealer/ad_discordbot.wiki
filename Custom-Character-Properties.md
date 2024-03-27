@@ -4,7 +4,7 @@ Character files can include a variety of additional parameters to avoid having t
 
 * Including these options will overwrite current / default settings
 
-* Omitting options for **behaviors** and **state** will not cause settings to disappear or break, **so feel free to omit anything that you feel you would never change from default.**
+* Omitting _**ANY**_ of these options will not cause settings to disappear or break
 
 ---
 
