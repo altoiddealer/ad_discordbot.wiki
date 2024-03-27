@@ -12,7 +12,7 @@ Character files can include a variety of additional parameters to avoid having t
 
 ---
 
-<img width="622" alt="optional-character-settings" src="https://github.com/altoiddealer/ad_discordbot/assets/1613484/62cc929d-b232-493b-b29e-5440ac7fe3aa">
+<img width="1079" alt="Screenshot 2024-03-26 203924" src="https://github.com/altoiddealer/ad_discordbot/assets/1613484/d02f455f-c140-4d96-a4eb-0e563ba3e2ef">
 
 ## Custom Character Properties
 
