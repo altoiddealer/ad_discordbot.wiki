@@ -1,6 +1,6 @@
-### The 'tags' feature is a versatile method to tailor the bot's behavior for your use case.
+The 'tags' feature is a versatile method to tailor the bot's behavior for your use case.
 
-### Tags may be defined in **dict_tags.yaml** for global effect, as well as in character cards and imgmodel definitions.
+Tags may be defined in **dict_tags.yaml** for global effect, as well as in character cards and imgmodel definitions.
 
 **Notes:**
 - 'trigger' key is recommended for most tags (except 'global_tag_keys' and 'tag_preset_name').
