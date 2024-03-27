@@ -9,7 +9,8 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 - The behavior of tags listed higher may override ones listed lower. Sources are also prioritized: character > imgmodel > base_tags > global_base_tags
 - Valid tag keys are detailed at the end of this file and on GitHub
 
-## Conditionals (Relevant to both LLM gen and Img gen stages):
+## Conditional Tags
+(Relevant to both LLM gen and Img gen stages):
 
 | tag name       | value type        | description                                               | default  |
 |----------------|----------------------|-----------------------------------------------------------|----------|
@@ -19,7 +20,8 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 
-## Relevant to text generation (LLM):
+## Text Generation Tags
+Relevant to text generation (LLM):
 
 | tag name           | value type        | description                                                                                        | default  |
 |--------------------|----------------------|----------------------------------------------------------------------------------------------------|----------|
@@ -38,7 +40,8 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 | state       | {dictionary}        | Update values for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
 | llm_param_variances       | {dictionary}        | Randomization ranges for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
 
-## Relevant to img generation (A1111/Forge):
+## Image Generation Tags
+Relevant to Img generation (A1111/Forge):
 
 | tag name                | value type | description                                                                                                    | default  |
 |-------------------------|---------------|----------------------------------------------------------------------------------------------------------------|----------|
