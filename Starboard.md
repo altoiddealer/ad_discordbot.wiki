@@ -5,6 +5,7 @@ The bot can automatically add images to a dedicated channel when user defined cr
 <img width="1343" alt="starboard" src="https://github.com/altoiddealer/ad_discordbot/assets/1613484/18f9d6f2-1e45-45cb-9802-e86b106ecb81">
 
 ---
+## Starboard Settings
 
 | Setting: |Description | Default Value: |
 | ----------------------- | ------------------------------- | ----------------------------- |
@@ -14,9 +15,9 @@ The bot can automatically add images to a dedicated channel when user defined cr
 | react_emojis | A list of specific emojis that count towards triggering | ['✅', '👏'] |
 | target_channel_id | The dedicated channel to serve as your Starboard | (placeholder) |
 
-### You can get the channel ID by enabling Developer Mode in your discord account.
+**You can get the channel ID by enabling Developer Mode in your discord account.**
 
-### Then simply right click on the channel and "Copy channel ID"
+**Then, simply right click on the channel and "Copy channel ID"**
 
 ---
 
