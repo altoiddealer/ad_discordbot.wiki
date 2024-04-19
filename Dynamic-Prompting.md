@@ -151,10 +151,10 @@ p{4$$chocolate|vanilla|strawberry} == chocolate, vanilla, strawberry
 ### Basic Syntax
 
 Wildcards are placeholders that inject values from a file into your prompt.
-Create a file with the desired values and use double underscores `__` to indicate the wildcard:
+Create a file with the desired values and use double hashtags `##` to indicate the wildcard:
 
 ```
-__season__ is coming
+##season## is coming
 ```
 
 Assuming you have a seasons.txt file with the following content:
@@ -179,13 +179,13 @@ This prompt will randomly generate one of the following:
 You can choose multiple values from a wildcard as follows:
 
 ```
-My favourite ice-cream flavours are {2$$__flavours__}
+My favourite ice-cream flavours are {2$$##flavours}
 ```
 
 This syntax is also possible:
 
 ```
-My favourite ice-cream flavours are {2$$__flavours__|__flavours__}
+My favourite ice-cream flavours are {2$$##flavours|##flavours}
 ```
 
 but the first version will guarantee no duplicates.
@@ -238,7 +238,7 @@ Basotho
 Then
 
 ```
-__people_of_the_world__
+##people_of_the_world
 ```
 
 will first select a value in people_of_the_world.txt. If that value is a wildcard, say `__africa__`,
@@ -257,7 +257,7 @@ you can use globbing to resolve values from both of these files by using an aste
 To use globbing, simply include an asterisk `*` in your wildcard pattern:
 
 ```
-__colours*__
+##colours*
 ```
 
 In this example, any file that starts with colours will be matched. So both colours-cold.txt and colours-warm.txt will be used to resolve values.
@@ -282,10 +282,10 @@ red
 yellow
 ```
 
-Using the `__colours*__` wildcard will randomly select a value from both files:
+Using the `##colours*` wildcard will randomly select a value from both files:
 
 ```
-The colour of my shirt is __colours*__
+The colour of my shirt is ##colours*
 ```
 
 Possible outputs are:
