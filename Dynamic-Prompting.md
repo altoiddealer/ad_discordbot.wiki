@@ -14,11 +14,10 @@ This wiki page IS mostly copy/pasted from there.
 - For Wildcards, copy/paste or create symbolic links from the `collections` folder to the `wildcards` folder.
 - Copy/paste the `wildcards` directory into `/ad_discordbot/` or create a symbolic link.
 
-### Main difference from sd-dynamic-prompts
+### Main differences from sd-dynamic-prompts
 
-**The main difference from [sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts) is the syntax for Wildcards**
-
-- The syntax to call wildcards in **ad_discordbot** is `##wildcard-value` (opposed to `__wildcard-value__`)
+- The syntax for **Variants** in **ad_discordbot** is `{{double|braces}}`  (opposed to `{single|braces}`)
+- The syntax for **Wildcards** in **ad_discordbot** is `##wildcard-value` (opposed to `__wildcard-value__`)
 - The syntax _**within**_ wildcard **.txt** files is identical to [sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts): `__wildcard-value__`
 
 **WHY??** Because `#` is on the main keyboard view on mobile devices, so it is super easy to use **double hashtags** instead of wrapping with **double underscores**
@@ -53,10 +52,10 @@ Variants allow you to randomly generate one or more options from a list of possi
 
 ### Basic Syntax
 
-To create a variant, wrap your options in curly brackets {} and separate them with a vertical bar |. For example:
+To create a variant, wrap your options in double curly brackets {{}} and separate them with a vertical bar |. For example:
 
 ```
-{summer|autumn|winter|spring} is coming
+{{summer|autumn|winter|spring}} is coming
 ```
 
 This will randomly generate one of the following:
@@ -71,7 +70,7 @@ This will randomly generate one of the following:
 You can add weights to options to control their relative frequency. To do this, add a double colon `::` followed by the weight before the option:
 
 ```
-`{0.5::summer|0.1::autumn|0.3::winter|0.1::spring}`
+`{{0.5::summer|0.1::autumn|0.3::winter|0.1::spring}}`
 ```
 
 The weights are relative and do not have to add up to 1.
@@ -83,7 +82,7 @@ Weights are also possible in YAML wildcard files, [see below](#weighted-options-
 To choose multiple values, add a number followed by double dollar signs `$$` before your options:
 
 ```
-My favourite ice-cream flavours are {2$$chocolate|vanilla|strawberry}
+My favourite ice-cream flavours are {{2$$chocolate|vanilla|strawberry}}
 ```
 
 This will generate one of the following:
@@ -101,7 +100,7 @@ Values are chosen without replacement, so you won't get repeats.
 You can change the default separator by adding a custom separator between the double dollar signs:
 
 ```
-My favourite ice-cream flavours are {2$$ and $$chocolate|vanilla|strawberry}
+My favourite ice-cream flavours are {{2$$ and $$chocolate|vanilla|strawberry}}
 ```
 
 This will generate one of the following:
@@ -116,7 +115,7 @@ This will generate one of the following:
 To provide a range for the number of options to be chosen, use a dash `-` between the lower and upper bounds:
 
 ```
-My favourite ice-cream flavours are {1-2$$ and $$chocolate|vanilla|strawberry}
+My favourite ice-cream flavours are {{1-2$$ and $$chocolate|vanilla|strawberry}}
 ```
 
 This will generate:
@@ -134,8 +133,8 @@ This will generate:
 You can omit the lower or upper bound, and it will be treated as the minimum or maximum possible value:
 
 ```
-{-2$$chocolate|vanilla|strawberry} == {1-2$$chocolate|vanilla|strawberry}
-{1-$$chocolate|vanilla|strawberry} == {1-2$$chocolate|vanilla|strawberry}
+{{-2$$chocolate|vanilla|strawberry}} == {{1-2$$chocolate|vanilla|strawberry}}
+{{1-$$chocolate|vanilla|strawberry}} == {{1-2$$chocolate|vanilla|strawberry}}
 ```
 
 #### Limitations
@@ -143,7 +142,7 @@ You can omit the lower or upper bound, and it will be treated as the minimum or 
 If you request more options than values in the variant, you will only get as many items as are available:
 
 ```
-p{4$$chocolate|vanilla|strawberry} == chocolate, vanilla, strawberry
+p{{4$$chocolate|vanilla|strawberry}} == chocolate, vanilla, strawberry
 ```
 
 ## Wildcards
@@ -179,13 +178,13 @@ This prompt will randomly generate one of the following:
 You can choose multiple values from a wildcard as follows:
 
 ```
-My favourite ice-cream flavours are {2$$##flavours}
+My favourite ice-cream flavours are {{2$$##flavours}}
 ```
 
 This syntax is also possible:
 
 ```
-My favourite ice-cream flavours are {2$$##flavours|##flavours}
+My favourite ice-cream flavours are {{2$$##flavours|##flavours}}
 ```
 
 but the first version will guarantee no duplicates.
@@ -197,7 +196,7 @@ Wildcard values can also contain variants. For example, if your seasons.txt file
 ```
 # seasons.txt
 summer
-{autumn|fall}
+{{autumn|fall}}
 winter
 spring
 ```
