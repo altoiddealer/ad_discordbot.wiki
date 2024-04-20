@@ -16,7 +16,10 @@ This wiki page IS mostly copy/pasted from there.
 
 ### Main differences from sd-dynamic-prompts
 
-- The syntax for **Variants** in **ad_discordbot** is `{{double|braces}}`  (opposed to `{single|braces}`)
+- The syntax for **Variants** in **ad_discordbot** is `{{double|brackets}}`  (opposed to `{single|brackets}`)
+
+**WHY??** Because I already use single brackets `{}` for variables like `{llm_0}`, etc.
+
 - The syntax for **Wildcards** in **ad_discordbot** is `##wildcard-value` (opposed to `__wildcard-value__`)
 - The syntax _**within**_ wildcard **.txt** files is identical to [sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts): `__wildcard-value__`
 
