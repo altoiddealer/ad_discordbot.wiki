@@ -18,7 +18,7 @@
    
    `/text-generation-webui/ad_discordbot/(remaining files)`
 
-5. **Add the bot token (from Step 2) into **/ad_discordbot/config.py**
+5. **Add the bot token (from Step 2) into **/ad_discordbot/config.yaml**
    
 6. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
    ```
@@ -88,7 +88,7 @@
 
 5. Ensure that your bot has sufficient permissions to use the Voice channel and/or upload files (From your bot invite/Discord Developer portal, and your Discord server/channel settings)
 
-6. Configure **config.py** in the section **discord** > **tts_settings**
+6. Configure **config.yaml** in the section **discord** > **tts_settings**
 
 7. If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
 
@@ -111,16 +111,16 @@
    
    /text-generation-webui/ad_discordbot/(remaining files)
 
-3. **IF other files have changed ('config.py', 'dict_X.yaml', etc:**
+3. **IF other files have changed ('config.yaml', 'dict_X.yaml', etc:**
   
    **You will need to compare changes, and either:**
    - migrate the changes into your active setup, OR
    - migrate values from your active setup into the fresh new files
 
-   **Example**: config.py gets updated with a new feature.
+   **Example**: config.yaml gets updated with a new feature.
    
    Solution is to either:
 
-   * Update your existing config.py with the new feature, OR
+   * Update your existing config.yaml with the new feature, OR
      
-   * Make a copy of the new config.py and update it with your settings.
+   * Make a copy of the new config.yaml and update it with your settings.
