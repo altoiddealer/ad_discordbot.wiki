@@ -12,15 +12,25 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 ---
 
 ## Conditional Tags
-(Relevant to both LLM gen and Img gen stages):
 
 | tag name       | value type        | description                                               | default  |
 |----------------|----------------------|-----------------------------------------------------------|----------|
 | search_mode    | string              | Search method for trigger matching. 'user' = user prompt only / 'llm' = bot reply only / 'userllm' = search both for matches | userllm |
 | trigger        | string | Recommended for most tags (except 'global_tag_keys' and 'tag_preset_name'). | None |
+| random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
-| random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
+
+---
+
+## Tags Relevant to both LLM/Img gen:
+
+| tag name       | value type        | description                                               | default  |
+|----------------|----------------------|-----------------------------------------------------------|----------|
+| send_user_image    | string              | Sends a local image to the channel. Value values: Image in '/user_images/' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (picks random img) | None |
+| flow        | dictionary | A dict of 'flow_steps'. When a 'flow' tag is triggered, it creates a message loop for each defined 'loop_step' | None |
+| flow_step | list         | The tags you want to apply in each flow step.  Without a trigger, they will auto-apply.  'format_prompt' is very useful in each flow_step | None |
+| flow_step_loops | integer         | The number of times you want to loop a particular flow_step.                        | 0 |
 
 ---
 
@@ -29,16 +39,19 @@ Relevant to text generation (LLM):
 
 | tag name           | value type        | description                                                                                        | default  |
 |--------------------|----------------------|----------------------------------------------------------------------------------------------------|----------|
-| text_response       | True/False     | If LLM should generate text. If False and `image_response` is True, passes the user's text as prompt for image gen. | True |
+| should_gen_text       | True/False     | If LLM should generate text. If False and 'should_gen_image' is True, passes the user's text as prompt for image gen. | True |
+| should_send_text       | True/False     | If LLM should send generated text to channel. Mainly used for 'flows' tag. | True |
 | change_llmmodel | string | For (change/swap)_llmmodel: 'change' will trigger a persistent change. 'swap' will only change the LLM model for the current interaction. | None |
 | swap_llmmodel | string | Name of an LLM model (ei: 'Mistral-7B-OpenOrca-GPTQ'). Value 'None' will unload the LLM model! | None |
-| time_message       | string with a {)     | datetime is inserted at {}. Bot will not be told the current date/time unless a tag is active with 'time_message' or 'time_offset' | None |
 | time_offset        | integer/float                  | 0 = today's date (system time). -0.5 shifts the current date to be 12 hours ago. (UOM = days)   | 0.0 |
-| instruct           | string with a {}   | Useful for adding text before and/or after your prompt to the LLM.                                  | None |
+| time_format        | string                  | Examples: '%H:%M:%S' (HH:MM:SS), '%I:%M:%S %p' (12HR:MM:SS AM/PM)   | '%H:%M:%S' |
+| date_format        | string                  | Examples: '%Y-%m-%d' (YYYY-MM-DD), '%A, %B %d, %Y' (DayName, MonthName DD, YYYY)   | '%Y-%m-%d' |
+| format_prompt           | string   | Useful for adding text before and/or after your prompt to the LLM. **If you do not include {prompt}, your prompt will be replaced entirely with the value of 'format_prompt'.** Can include any variables, see '/tips_and_info/Message Variables.txt'                                  | None |
 | insert_text        | ''                   | Text you may want to insert relative to the matched search text.                                    | None |
 | insert_text_method | string              | Relevant in tags with key 'pinsert_text'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
 | text_joining       | ' '                  | Relevant to all insertion methods except "replace"                                                  | ' ' |
-| swap_character     | string             | Filename of character in /characters (do not include extension). That character's name, context, and state parameters will be used in LLM payload. | None |
+| change_character     | string             | Filename of character in /characters (do not include extension). That character's name, context, and state parameters will be used in LLM payload. | None |
+| swap_character     | string             | For (change/swap)_character: 'change' will trigger a persistent change. 'swap' will only change the character for the current interaction. | None |
 | load_history       | integer                    | 0 = default (all history included) / -1 = prompt excludes chat history / > 1 = llm only sees this many recent exchanges. | 0 |
 | save_history       | True/False        | Whether to save this interaction to history or not.                                                 | True |
 | state       | {dictionary}        | Update values for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
@@ -50,10 +63,12 @@ Relevant to text generation (LLM):
 Relevant to Img generation (A1111/Forge):
 
 | tag name                | value type | description                                                                                                    | default  |
-|-------------------------|---------------|----------------------------------------------------------------------------------------------------------------|----------|
-| image_response         | True/False  | If bot will reply with an image generated by Stable Diffusion    | False |
+|-------------------------|---------------|-----------------------------------------|----------|
+| sd_output_dir         | string  | Location to save any generated images.    | 'ad_discordbot/sd_outputs/' |
+| should_gen_image         | True/False  | If bot should generate an image using Stable Diffusion. The LLM's reply will be used as the img prompt, unless no LLM Model is loaded or 'should_gen_text' is False - in which case user message is prompt.    | False |
+| should_send_image         | True/False  | If bot should send generated image to channel. Mainly used for 'flows' tag.    | False |
 | change_imgmodel         | string  | For (change/swap)_imgmodel: 'change' will trigger a persistent change. 'swap' will only change the Img model for the current interaction    | None |
-| swap_imgmodel         | string  | Copy/paste a checkpoint name *exactly* as it appears in A1111/Forge model list (ei: 'sdxl\epicrealismXL_v4Photoreal.safetensors [c772a1a690]'). Currently, API Img model unloading is bugged in both A1111/Forge so that is not an option here.    | None |
+| swap_imgmodel         | string  | Exact value for 'title' from [A1111/Forge API Get SD Models Endpoint](http://127.0.0.1:7860/docs#/default/get_sd_models_sdapi_v1_sd_models_get)  (ei: 'sdxl_epicrealismXL_v4Photoreal). Currently, API Img model unloading is bugged in both A1111/Forge so 'None' is NOT an option here.    | '' |
 | img_censoring          | integer             | 0 = disabled / 1 = blur image / 2 = block image from being generated                                           | 0 |
 | positive_prompt        | string      | Text you may want to insert relative to the matched text in the image prompt.                                  | None |
 | positive_prompt_method | string         | Relevant to 'positive_prompt'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
@@ -64,5 +79,49 @@ Relevant to Img generation (A1111/Forge):
 | img_text_joining       | string          | Relevant to all insertion methods except "replace"                                                              | ', ' |
 | payload                 | {dictionary}  | Replacements for A1111/Forge payload. Must be formatted as a dictionary.                                             | None |
 | img_param_variances    | {dictionary}  | Randomization ranges for A1111/Forge payload parameters. Must be formatted as a dictionary.                          | None |
-| face_swap          | string             | Face image to be used with Reactor extension. Valid options: Image in 'swap_faces' (png/jpg/txt in base64) -OR- Directory name in 'swap_faces' (Picks a random face) -OR- Face model in '{SD_URL}\models\reactor\faces' example 'Minty.safetensors'      | None |
-| layerdiffuse          | string             | enables 'layerdiffuse' extension with specified method. Valid: `(SD1.5) Only Generate Transparent Image (Attention Injection)`, `(SD1.5) From Foreground to Background (need batch size 2)`, `(SD1.5) From Background to Foreground (need batch size 2)`, `(SD1.5) Generate Everything Together (need batch size 3)`, `(SDXL) Only Generate Transparent Image (Attention Injection)`, `(SDXL) Only Generate Transparent Image (Conv Injection)`, `(SDXL) From Foreground to Blending`, `(SDXL) From Foreground and Blending to Background`, `(SDXL) From Background to Blending`, `(SDXL) From Background and Blending to Foreground`  | None |
+| img2img | string   |  Uses a local image as img2img input. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
+| img2img_mask | string  |  AKA Inpainting. Won't have any effect without img2img also triggered. Should be a greyscale image. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
+
+---
+
+## ControlNet specific tags
+Relevant to Img generation (A1111/Forge):
+
+| tag name          | value type | description                                                                                                                    | default |
+|-------------------|------------|--------------------------------------------------------------------------------------------------------------------------------|---------|
+| controlnet        | string     | Simplified tag to both **apply** ControlNet image/folder AND **enable** ControlNet.                                         | None    |
+| controlnet#       | string     | Optional syntax for multi-ControlNet where '#' represents the ControlNet unit. ex: 'controlnet0: guy.png', 'controlnet1: architecture', etc. Valid values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory) | None    |
+| cnet_{key}       |            | ANY key can be used (see dict_base_settings.yaml for complete list). A 'controlnet' tag must also be in effect when using these tags in order to properly assign the image. | None    |
+| cnet#_{key}      | string     | Optional syntax for multi-ControlNet parameters where '#' represents the ControlNet unit. ex: 'cnet0_weight: 0.5', 'cnet1_guidance_end: 0.8', etc. | None    |
+| cnet#_mask_image | string     | The value for the 'cnet_mask_image' param will be handled exactly the same as the main controlnet (see writeup for 'controlnet' a few lines up) | None    |
+
+---
+
+## Forge Couple specific tags
+Relevant to Img generation (Forge ONLY):
+
+| tag name      | value type | description                                                                                                                                                                               | default |
+|---------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+| forgecouple   | string OR [list] | Simplified tag to both **apply** AND **enable** Forge Couple. For Basic mode, use string: 'Horizontal' / 'Vertical'. For Advanced mode, use a list of lists (refer to dict_base_settings.yaml)                                                     | None    |
+| couple_{key}  |            | ANY key can be used (see dict_base_settings.yaml for complete list). Note: Forge Couple will not be enabled without a 'forgecouple' tag.                                             | None    |
+
+---
+
+## layerdiffuse specific tags
+Relevant to Img generation (Forge ONLY):
+
+| tag name          | value type | description                                                                                                                                                                          | default |
+|-------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+| layerdiffuse      | string     | Simplified tag to both **apply** AND **enable** layerdiffuse. Note: 'laydiffuse_method' works exactly the same.                                                                      | None    |
+| laydiff_method    | string     | Valid values for either 'layerdiffuse' or 'laydiff_method':<br>"(SD1.5) Only Generate Transparent Image (Attention Injection)"<br>"(SD1.5) From Foreground to Background (need batch size 2)"<br>"(SD1.5) From Background to Foreground (need batch size 2)"<br>"(SD1.5) Generate Everything Together (need batch size 3)"<br>"(SDXL) Only Generate Transparent Image (Attention Injection)"<br>"(SDXL) Only Generate Transparent Image (Conv Injection)"<br>"(SDXL) From Foreground to Blending"<br>"(SDXL) From Foreground and Blending to Background"<br>"(SDXL) From Background to Blending"<br>"(SDXL) From Background and Blending to Foreground" | None    |
+| laydiff_{key}    |            | ANY key can be used (see dict_base_settings.yaml for complete list). Note: layerdiffusion will not be enabled without either a 'layerdiffuse' or 'laydiff_method' tag.          | None    |
+
+---
+
+## ReActor specific tags
+Relevant to Img generation (A1111/Forge):
+
+| tag name      | value type | description                                                                                                                                                                               | default |
+|---------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+| reactor       | string     | Simplified tag to both **apply** face image/folder/model AND **enable** ReActor. Valid values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory) -OR- Face model in '{SD_CLIENT}\models\reactor\faces' example 'M1nty.safetensors' | None    |
+| reactor_{key} |            | ANY key can be used (see dict_base_settings.yaml for complete list). Recommended to use in combination with 'reactor' tag - otherwise, you can't use "single face image method" (technically, you could send a base64 string... and you would need to include 'reactor_enabled: True') | None    |
