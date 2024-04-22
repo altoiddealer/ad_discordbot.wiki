@@ -7,7 +7,7 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 - Multiple comma-separated trigger phrases can be used per each tag (trigger: 'a boy,a dog' can match either 'a boy' or 'a dog')
 - You may simplify triggers using this syntax: 'a {boy|dog}' --- the script will read this as 'a boy,a dog'
 - The behavior of tags listed higher may override ones listed lower. Sources are also prioritized: character > imgmodel > base_tags > global_base_tags
-- Valid tag keys are detailed at the end of this file and on GitHub
+- Valid tag keys are detailed below
 
 ---
 
