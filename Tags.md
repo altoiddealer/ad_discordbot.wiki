@@ -47,9 +47,9 @@ Relevant to text generation (LLM):
 | time_format        | string                  | Examples: '%H:%M:%S' (HH:MM:SS), '%I:%M:%S %p' (12HR:MM:SS AM/PM)   | '%H:%M:%S' |
 | date_format        | string                  | Examples: '%Y-%m-%d' (YYYY-MM-DD), '%A, %B %d, %Y' (DayName, MonthName DD, YYYY)   | '%Y-%m-%d' |
 | format_prompt           | string   | Useful for adding text before and/or after your prompt to the LLM. **If you do not include {prompt}, your prompt will be replaced entirely with the value of 'format_prompt'.** Can include any variables, see '/tips_and_info/Message Variables.txt'                                  | None |
-| insert_text        | ''                   | Text you may want to insert relative to the matched search text.                                    | None |
+| insert_text        | string                   | Text you may want to insert relative to the matched search text.                                    | '' |
 | insert_text_method | string              | Relevant in tags with key 'pinsert_text'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
-| text_joining       | ' '                  | Relevant to all insertion methods except "replace"                                                  | ' ' |
+| text_joining       | string     | Relevant to all insertion methods except "replace"                                                  | ' ' |
 | change_character     | string             | Filename of character in /characters (do not include extension). That character's name, context, and state parameters will be used in LLM payload. | None |
 | swap_character     | string             | For (change/swap)_character: 'change' will trigger a persistent change. 'swap' will only change the character for the current interaction. | None |
 | load_history       | integer                    | 0 = default (all history included) / -1 = prompt excludes chat history / > 1 = llm only sees this many recent exchanges. | 0 |
