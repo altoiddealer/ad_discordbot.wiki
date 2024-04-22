@@ -112,7 +112,7 @@ Relevant to Img generation (Forge ONLY):
 
 | tag name          | value type | description                                                                                                                                                                          | default |
 |-------------------|------------|------------------------------------------------------|---------|
-| layerdiffuse      | string     | Simplified tag to both **apply** AND **enable** layerdiffuse. Note: 'laydiffuse_method' works exactly the same.                                                                      | None    |
+| layerdiffuse      | string     | Simplified tag to both **apply** AND **enable** layerdiffuse. Note: 'laydiff_method' works exactly the same.                                                                      | None    |
 | laydiff_method    | string     | Valid values for either 'layerdiffuse' or 'laydiff_method':<br>"(SD1.5) Only Generate Transparent Image (Attention Injection)"<br>"(SD1.5) From Foreground to Background (need batch size 2)"<br>"(SD1.5) From Background to Foreground (need batch size 2)"<br>"(SD1.5) Generate Everything Together (need batch size 3)"<br>"(SDXL) Only Generate Transparent Image (Attention Injection)"<br>"(SDXL) Only Generate Transparent Image (Conv Injection)"<br>"(SDXL) From Foreground to Blending"<br>"(SDXL) From Foreground and Blending to Background"<br>"(SDXL) From Background to Blending"<br>"(SDXL) From Background and Blending to Foreground" | None    |
 | laydiff_{key}    |  string | ANY key can be used (see dict_base_settings.yaml for complete list). Note: layerdiffusion will not be enabled without either a 'layerdiffuse' or 'laydiff_method' tag.          | None    |
 
