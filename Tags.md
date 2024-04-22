@@ -88,10 +88,10 @@ Relevant to Img generation (A1111/Forge):
 Relevant to Img generation (A1111/Forge):
 
 | tag name          | value type | description                                                                                                                    | default |
-|-------------------|------------|--------------------------------------------------------------------------------------------------------------------------------|---------|
+|-------------------|------------|-----------------------------------------|---------|
 | controlnet        | string     | Simplified tag to both **apply** ControlNet image/folder AND **enable** ControlNet.                                         | None    |
 | controlnet#       | string     | Optional syntax for multi-ControlNet where '#' represents the ControlNet unit. ex: 'controlnet0: guy.png', 'controlnet1: architecture', etc. Valid values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory) | None    |
-| cnet_{key}       |            | ANY key can be used (see dict_base_settings.yaml for complete list). A 'controlnet' tag must also be in effect when using these tags in order to properly assign the image. | None    |
+| cnet_{key}       |  string | ANY key can be used (see dict_base_settings.yaml for complete list). A 'controlnet' tag must also be in effect when using these tags in order to properly assign the image. | None    |
 | cnet#_{key}      | string     | Optional syntax for multi-ControlNet parameters where '#' represents the ControlNet unit. ex: 'cnet0_weight: 0.5', 'cnet1_guidance_end: 0.8', etc. | None    |
 | cnet#_mask_image | string     | The value for the 'cnet_mask_image' param will be handled exactly the same as the main controlnet (see writeup for 'controlnet' a few lines up) | None    |
 
@@ -101,7 +101,7 @@ Relevant to Img generation (A1111/Forge):
 Relevant to Img generation (Forge ONLY):
 
 | tag name      | value type | description                                                                                                                                                                               | default |
-|---------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+|---------------|------------|----------------------------------------------------------------------------------|---------|
 | forgecouple   | string OR [list] | Simplified tag to both **apply** AND **enable** Forge Couple. For Basic mode, use string: 'Horizontal' / 'Vertical'. For Advanced mode, use a list of lists (refer to dict_base_settings.yaml)                                                     | None    |
 | couple_{key}  |            | ANY key can be used (see dict_base_settings.yaml for complete list). Note: Forge Couple will not be enabled without a 'forgecouple' tag.                                             | None    |
 
@@ -111,10 +111,10 @@ Relevant to Img generation (Forge ONLY):
 Relevant to Img generation (Forge ONLY):
 
 | tag name          | value type | description                                                                                                                                                                          | default |
-|-------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+|-------------------|------------|------------------------------------------------------|---------|
 | layerdiffuse      | string     | Simplified tag to both **apply** AND **enable** layerdiffuse. Note: 'laydiffuse_method' works exactly the same.                                                                      | None    |
 | laydiff_method    | string     | Valid values for either 'layerdiffuse' or 'laydiff_method':<br>"(SD1.5) Only Generate Transparent Image (Attention Injection)"<br>"(SD1.5) From Foreground to Background (need batch size 2)"<br>"(SD1.5) From Background to Foreground (need batch size 2)"<br>"(SD1.5) Generate Everything Together (need batch size 3)"<br>"(SDXL) Only Generate Transparent Image (Attention Injection)"<br>"(SDXL) Only Generate Transparent Image (Conv Injection)"<br>"(SDXL) From Foreground to Blending"<br>"(SDXL) From Foreground and Blending to Background"<br>"(SDXL) From Background to Blending"<br>"(SDXL) From Background and Blending to Foreground" | None    |
-| laydiff_{key}    |            | ANY key can be used (see dict_base_settings.yaml for complete list). Note: layerdiffusion will not be enabled without either a 'layerdiffuse' or 'laydiff_method' tag.          | None    |
+| laydiff_{key}    |  string | ANY key can be used (see dict_base_settings.yaml for complete list). Note: layerdiffusion will not be enabled without either a 'layerdiffuse' or 'laydiff_method' tag.          | None    |
 
 ---
 
@@ -122,6 +122,6 @@ Relevant to Img generation (Forge ONLY):
 Relevant to Img generation (A1111/Forge):
 
 | tag name      | value type | description                                                                                                                                                                               | default |
-|---------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+|---------------|------------|------------------------------------------------------------------------------|---------|
 | reactor       | string     | Simplified tag to both **apply** face image/folder/model AND **enable** ReActor. Valid values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory) -OR- Face model in '{SD_CLIENT}\models\reactor\faces' example 'M1nty.safetensors' | None    |
-| reactor_{key} |            | ANY key can be used (see dict_base_settings.yaml for complete list). Recommended to use in combination with 'reactor' tag - otherwise, you can't use "single face image method" (technically, you could send a base64 string... and you would need to include 'reactor_enabled: True') | None    |
+| reactor_{key} |  string    | ANY key can be used (see dict_base_settings.yaml for complete list). Recommended to use in combination with 'reactor' tag - otherwise, you can't use "single face image method" (technically, you could send a base64 string... and you would need to include 'reactor_enabled: True') | None    |
