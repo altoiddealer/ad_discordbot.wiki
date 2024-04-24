@@ -11,6 +11,17 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 
 ---
 
+## Flow Chart Overview of the Tags System:
+
+<details>
+  <summary>CLICK TO EXPAND</summary>
+
+![tags-system](https://github.com/altoiddealer/ad_discordbot/assets/1613484/0bc64090-01e8-477b-9da9-098057b06d90)
+
+</details>
+
+---
+
 ## Conditional Tags
 
 | tag name       | value type        | description                                               | default  |
@@ -125,3 +136,4 @@ Relevant to Img generation (A1111/Forge):
 |---------------|------------|------------------------------------------------------------------------------|---------|
 | reactor       | string     | Simplified tag to both **apply** face image/folder/model AND **enable** ReActor. Valid values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory) -OR- Face model in '{SD_CLIENT}\models\reactor\faces' example 'M1nty.safetensors' | None    |
 | reactor_{key} |  string    | ANY key can be used (see dict_base_settings.yaml for complete list). Recommended to use in combination with 'reactor' tag - otherwise, you can't use "single face image method" (technically, you could send a base64 string... and you would need to include 'reactor_enabled: True') | None    |
+| reactor_mask |  string    | Value values: Image in 'user_images' (png/jpg/txt in base64), directory, etc. Should be a greyscale image, which will mask the face swap result. | None    |
