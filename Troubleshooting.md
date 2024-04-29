@@ -2,7 +2,8 @@
 
 There's many features in the bot, so there's plenty of opportunity for a screw or two to come loose.
 
-## Stable Diffusion model won't change after using /imgmodel :
- - Models will only load if A1111 has already calculated a hash (they must be loaded manually at least once in A1111).
- - Ensure that you are using the correct model name.  You can fetch your model list by [visiting this link](http://127.0.0.1:7860/sdapi/v1/sd-models) (update with your address/port if different)
- - Ensure that the value in **dict_imgmodels.yaml** is wrapped in double quotes. Example:`sd_model_checkpoint: "sdxl\\RealitiesEdgeXL_4.safetensors [f61328e842]"`
+## '/image' command does not initialize with ControlNet :
+ - The '/image' command now requires the `/controlnet/control_type/` API endpoint.
+ - If you are using SD WebUI Forge, then you likely do not have the `/controlnet/control_type/` API endpoint, because they foolishly omitted it.
+ - I personally ported this endpoint from the [ControlNet extension](https://github.com/Mikubill/sd-webui-controlnet) into a [Pull Request at Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge/pull/692).
+ - Simply replace your `api.py` and `global_state.py` in your `...\stable-diffusion-webui-forge\extensions-builtin\sd_forge_controlnet\lib_controlnet` directory, and this API endpoint will be added and ControlNet will be enabled for the '/image' command.
