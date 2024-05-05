@@ -95,7 +95,7 @@ Relevant to Img generation (A1111/Forge):
 
 | tag name                | value type | description                                                                                                    | default  |
 |-------------------------|---------------|-----------------------------------------|----------|
-| sd_output_dir         | string  | Location to save any generated images.    | 'sd_outputs' |
+| sd_output_dir         | string  | Location to save any generated images.    | 'ad_discordbot/sd_outputs/' |
 | should_gen_image         | True/False  | If bot should generate an image using Stable Diffusion. The LLM's reply will be used as the img prompt, unless no LLM Model is loaded or 'should_gen_text' is False - in which case user message is prompt.    | False |
 | should_send_image         | True/False  | If bot should send generated image to channel. Mainly used for 'flows' tag.    | False |
 | change_imgmodel         | string  | For (change/swap)_imgmodel: 'change' will trigger a persistent change. 'swap' will only change the Img model for the current interaction    | None |
