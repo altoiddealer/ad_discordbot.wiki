@@ -22,6 +22,26 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 
 ---
 
+## Tags from Text:
+
+You can create/activate one time use Tags on-the-fly by using the syntax `[[ key1 : value1 | key2 : value2 | etc... ]]` or `[[ key: value ]]`
+
+<details>
+  <summary>EXPAND FOR SCREENSHOT</summary>
+
+<img width="1096" alt="Screenshot 2024-05-05 090439" src="https://github.com/altoiddealer/ad_discordbot/assets/1613484/243646b7-151b-4300-a3b0-2bf166dc0517">
+
+</details>
+
+- Very flexible with syntax:
+  - keys / values can be wrapped in 'quotes' or "double quotes" or neither, it does not matter
+  - White space can be included or not, it does not matter
+- The matched syntax is removed from your text
+- These tags are immediately activated
+- Works for **ANY** tag value, including strings (text), booleans (True/False), {Dictionaries}, [Lists], and even [[sub][lists]]
+
+---
+
 ## Conditional Tags
 
 | tag name       | value type        | description                                               | default  |
