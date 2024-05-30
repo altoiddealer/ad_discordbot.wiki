@@ -86,6 +86,8 @@ Relevant to text generation (LLM):
 | load_history       | integer                    | 0 = default (all history included) / -1 = prompt excludes chat history / > 1 = llm only sees this many recent exchanges. | 0 |
 | save_history       | True/False        | Whether to save this interaction to history or not.                                                 | True |
 | state       | {dictionary}        | Update values for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
+| prefix_context | string  | Inserts text immediately before the 'context', joined by \n (new line). Multiple can accumulate. | None |
+| suffix_context | string  | Inserts text immediately after the 'context', joined by \n (new line). Multiple can accumulate. | None |
 | llm_param_variances       | {dictionary}        | Randomization ranges for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
 
 ---
@@ -103,12 +105,13 @@ Relevant to Img generation (A1111/Forge):
 | img_censoring          | integer             | 0 = disabled / 1 = blur image / 2 = block image from being generated                                           | 0 |
 | positive_prompt        | string      | Text you may want to insert relative to the matched text in the image prompt.                                  | None |
 | positive_prompt_method | string         | Relevant to 'positive_prompt'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
-| positive_prompt_prefix | string      | Insert text at the beginning of the image positive prompt                                                     | None |
-| positive_prompt_suffix | string      | Insert text at the end of the image positive prompt                                                             | None |
-| negative_prompt_prefix | string      | Insert text at the beginning of the image negative prompt                                                     | None |
-| negative_prompt        | string      | Insert text at the end of the image negative prompt ('_suffix' also works)                                     | None |
-| img_text_joining       | string          | Relevant to all insertion methods except "replace"                                                              | ', ' |
-| payload                 | {dictionary}  | Replacements for A1111/Forge payload. Must be formatted as a dictionary.                                             | None |
+| positive_prompt_prefix | string      | Insert text at the beginning of the image positive prompt         | None |
+| positive_prompt_suffix | string      | Insert text at the end of the image positive prompt        | None |
+| negative_prompt_prefix | string      | Insert text at the beginning of the image negative prompt     | None |
+| negative_prompt        | string      | Insert text at the end of the image negative prompt ('_suffix' also works)        | None |
+| img_text_joining       | string          | Relevant to all insertion methods except "replace"       | ', ' |
+| payload                 | {dictionary}  | Replacements for A1111/Forge payload. Must be formatted as a dictionary. | None |
+| aspect_ratio   | string  | This a shortcut to dynamically set the payload width/height dimensions based on the current average dimensions. Valid values examples: '4:3', '16:9', '2:3', etc | None |
 | img_param_variances    | {dictionary}  | Randomization ranges for A1111/Forge payload parameters. Must be formatted as a dictionary.                          | None |
 | img2img | string   |  Uses a local image as img2img input. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
 | img2img_mask | string  |  AKA Inpainting. Won't have any effect without img2img also triggered. Should be a greyscale image. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
