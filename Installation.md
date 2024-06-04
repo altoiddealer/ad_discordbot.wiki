@@ -9,16 +9,9 @@
    git clone https://github.com/altoiddealer/ad_discordbot
    ```
 
-4. Move **bot.py** out of **/ad_discordbot/** -> into **/text-generation-webui/**
+4. **Run the updater** for your OS (**ex: update_windows.bat**) which will install requirements:
 
-   `/text-generation-webui/bot.py`
-
-   `/text-generation-webui/ad_discordbot/(remaining files)`
-
-5. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
-   ```
-   pip install -r ad_discordbot\requirements.txt
-   ```
+5. **Run the launcher** for your OS (**ex: start_windows.bat**)
 
 6. **Enter your bot token (from Step 2) into the CMD window**
 
@@ -36,16 +29,16 @@
 
 ### Running the bot
 
-1. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**)
+1. **Run the launcher** for your OS (**ex: start_windows.bat**)
+
+  - **Optionally** add launch flags to **CMD_FLAGS.txt**
+
+   **EXAMPLE CMD Flags:**
    ```
-   python bot.py (args)
+    --loader exllama --model airoboros-l2-13b-gpt4-2.0-GPTQ
    ```
 
-   **EXAMPLE LAUNCH COMMAND:**
-   ```
-   python bot.py --loader exllama --model airoboros-l2-13b-gpt4-2.0-GPTQ
-   ```
-2. Use [command](https://github.com/altoiddealer/ad_discordbot/wiki/commands) **/character** to choose a character.
+2. In Discord UI, use [command](https://github.com/altoiddealer/ad_discordbot/wiki/commands) **/character** to choose a character.
 
 ---
 
@@ -69,14 +62,7 @@
 
 ### Getting TTS responses from the bot (Tested: alltalk_tts, coqui_tts, silero_tts, elevenlabs_tts)
 
-1. **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
-
-   Required for bot to join a discord voice channel:
-   ```
-   pip install pynacl
-   ```
-
-2. **Install your TTS extension**.
+1. **Install your TTS extension**.
 
    **Follow the specific instructions for your TTS extension!!**
 
@@ -94,32 +80,21 @@
    pip install -r extensions\coqui_tts\requirements.txt
    ```
 
-5. Ensure that your bot has sufficient permissions to use the Voice channel and/or upload files (From your bot invite/Discord Developer portal, and your Discord server/channel settings)
+2. Ensure that your bot has sufficient permissions to use the Voice channel and/or upload files (From your bot invite/Discord Developer portal, and your Discord server/channel settings)
 
-6. Configure **config.yaml** in the section **discord** > **tts_settings**
+3. Configure **config.yaml** in the section **discord** > **tts_settings**
 
-7. If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
+4. If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
 
-8. **Your characters can have their own settings including voices!  See example character M1nty for usage**
+5. **Your characters can have their own settings including voices!  See example character M1nty for usage**
 
 ---
 
 ## Updating
 
-1. **Open a cmd window** in **/ad_discordbot/** and **git pull**
-   ```
-   git pull
-   ```
+1. **Run the launcher** for your OS (**ex: start_windows.bat**)
 
-2. **IF bot.py has changed:**
-
-   Copy and Replace **bot.py** -> into the directory **/text-generation-webui/** (*overwriting old version*)
-
-   `.../text-generation-webui/bot.py`
-
-   /text-generation-webui/ad_discordbot/(remaining files)
-
-3. **IF other files have changed ('config.yaml', 'dict_X.yaml', etc:**
+2. **IF settings template files have changed ('config.yaml', 'dict_X.yaml', etc:**
 
    **The bot should continue functioning, but you may miss out on new features until migrating new settings to your existing settings**
    - migrate the changes from the files in **`settings_templates`** into your settings,
