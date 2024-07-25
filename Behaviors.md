@@ -27,6 +27,8 @@ The following settings have been part of the bot for a long time (from [parent p
 
 These recent behaviors can allow your character to behave more humanistic (or like computer program, by default), by causing the character to go idle, pause to read messages before writing, and type at different speeds.
 
+**This DOES NOT actually slow down task management / performance at all!  This only parks and schedules message response sends, while simulating all the delays!**
+
 | Setting | Value Type | Description | Default |
 |---|---|---|---|
 | maximum_typing_speed | int | Words per Minute. 80 = 80 WPM (good typist) / -1 = no restriction (default). Basically a shortcut to the 'max_tokens_second' param (scales it to WPM). | -1 |
