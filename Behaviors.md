@@ -31,7 +31,7 @@ These recent behaviors can allow your character to behave more humanistic (or li
 
 | Setting | Value Type | Description | Default |
 |---|---|---|---|
-| maximum_typing_speed | int | Words per Minute. 80 = 80 WPM (good typist) / -1 = no restriction (default). Basically a shortcut to the 'max_tokens_second' param (scales it to WPM). | -1 |
+| maximum_typing_speed | int | Words per Minute. 80 = 80 WPM (good typist) / -1 = no restriction (default). | -1 |
 | responsiveness | float | Controls "how much the character is paying attention". 0.0 = Distracted human / 1.0 = Computer program. | 1.0 |
 | msg_size_affects_delay | boolean | Will make the bot respond faster for shorter messages, and slower for longer messages | false |
 | max_reply_delay | float | Maximum delay before bot begins to respond (-seconds-) | 30.0 |
