@@ -1,6 +1,6 @@
 ## Getting TTS responses from the bot
 
-**Tested: alltalk_tts, coqui_tts, silero_tts, elevenlabs_tts**
+**Tested: [alltalk_tts](https://github.com/erew123/alltalk_tts), coqui_tts, silero_tts, [edge_tts](https://github.com/Unorthodox-oddball/text-generation-webui-edge-tts), and elevenlabs_tts**
 
 ---
 
