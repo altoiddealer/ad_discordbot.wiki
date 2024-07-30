@@ -110,6 +110,7 @@ Relevant to Img generation (A1111/Forge):
 | negative_prompt_prefix | string      | Insert text at the beginning of the image negative prompt     | None |
 | negative_prompt        | string      | Insert text at the end of the image negative prompt ('_suffix' also works)        | None |
 | img_text_joining       | string          | Relevant to all insertion methods except "replace"       | ', ' |
+| last_img_payload | true or [list] | If value is 'true' (boolean), the last image payload will be applied. If a ['list', 'of', 'key_names'], it will only apply those key values from the last img payload. Note: This Tag is applied before other payload related tags. | None |
 | payload                 | {dictionary}  | Replacements for A1111/Forge payload. Must be formatted as a dictionary. | None |
 | aspect_ratio   | string  | This a shortcut to dynamically set the payload width/height dimensions based on the current average dimensions. Valid values examples: '4:3', '16:9', '2:3', etc | None |
 | img_param_variances    | {dictionary}  | Randomization ranges for A1111/Forge payload parameters. Must be formatted as a dictionary.                          | None |
