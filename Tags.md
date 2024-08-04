@@ -6,8 +6,9 @@ Tags may be defined in **dict_tags.yaml** for global effect, as well as in chara
 - 'trigger' key is recommended for most tags (except 'global_tag_keys' and 'tag_preset_name').
 - Multiple comma-separated trigger phrases can be used per each tag (trigger: 'a boy,a dog' can match either 'a boy' or 'a dog')
 - You may simplify triggers using this syntax: 'a {boy|dog}' --- the script will read this as 'a boy,a dog'
-- The behavior of tags listed higher may override ones listed lower. Sources are also prioritized: character > imgmodel > base_tags > global_base_tags
-- Valid tag keys are detailed below
+- You may use multiple trigger keys in a tag definition such as 'trigger1', 'trigger2' - in which case, a trigger phrase must match the search text from each one
+- The behavior of tags listed higher may override ones listed lower. Sources are also prioritized: character > imgmodel > base_tags
+- Valid tag keys are detailed at the end of this file and on GitHub
 
 ---
 
@@ -48,6 +49,7 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 |----------------|----------------------|-----------------------------------------------------------|----------|
 | search_mode    | string              | Search method for trigger matching. 'user' = user prompt only / 'llm' = bot reply only / 'userllm' = search both for matches | userllm |
 | trigger        | string | Recommended for most tags (except 'global_tag_keys' and 'tag_preset_name'). | None |
+| Additional triggers (trigger1, trigger2, etc) | string | if using multiple trigger keys, a trigger phrase must match the search text from each one. The key names just need to start with 'trigger' and be unique, the order is unimportant | None |
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
