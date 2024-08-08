@@ -53,6 +53,9 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
+| To access the "id" needed for the following conditions, you must [enable Developer Mode](https://www.howtogeek.com/714348/how-to-enable-or-disable-developer-mode-on-discord/) (warning: Ads) for your account (`Account Settings > Advanced > Developer Mode`). | | These can be either one id, example: int / or a comma separated list, example: [int, int, int] |
+| for_guild_ids_only | int | Value is a 'server_id' number. Get this by right-clicking a Server and selecting "Copy Server ID". | None |
+| for_channel_ids_only | int | Value is a 'channel_id' number. Get this by right-clicking a channel (or DM) and selecting "Copy Channel ID" | None |
 
 ---
 
