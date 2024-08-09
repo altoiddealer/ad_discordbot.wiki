@@ -7,10 +7,9 @@ This is a work in progress so bear with me.
 
 * [Troubleshooting](./troubleshooting)
 
-* [Commands](./commands)
-
 |# Features:||
 | ----------------------------------------------------- | ------------------------------------------------------------ |
+| [Commands](./commands) | **/Slash Commands** and **Context Menu Commands** (right click menu) |
 | [Custom character properties](./custom-character-properties)  | Add depth/functionality to your characters  |
 | [Custom Behaviors](./behaviors)                 | Settings which can truly bring your character to life!  |
 | [Tags](./tags)                  | Robust and versatile system to customize bot behavior |
