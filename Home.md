@@ -17,4 +17,5 @@ This is a work in progress so bear with me.
 | [Bot Variables](./variables)      | Special phrases in {this syntax} can dynamically format values in your prompt |
 | [TTS Output](./tts-output)              | Reply in voice channel, and/or with audio file           |
 | [Image Models](./image-models) | Filter and dynamically apply parameters to Img Models fetched via API |
+| [Post Active Settings](./post-active-settings) | Automatically share all the bot's settings in a dedicated channel |
 | [Starboard](./starboard)                              | Send a copy of liked image to starboard channel               |
