@@ -51,9 +51,9 @@ These are invoked by typing "/" followed by the command.
 
 ---
 
-## Context Menu Commands (AKA App Commands)
+## Context Menu Commands
 
-Right-click on a message from yourself or the bot, then hover over `Apps` and select a context menu command.
+AKA App Commands. Right-click on a message from yourself or the bot, then hover over `Apps` and select a context menu command.
 
 These commands can be used on **any** message that exists in the bot's current internal history - basically, any recent messages.
 
