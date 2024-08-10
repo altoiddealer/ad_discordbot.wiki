@@ -1,4 +1,4 @@
-Behavior settings can be defined in `dict_base_settings.yaml`, or in any character card file.  Any settings in the character file will override ones in `dict_base_settings.yaml`.
+Behavior settings can be defined in **[dict_base_settings.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/dict_base_settings.yaml)**, or in any character card file.  Any settings in the character file will override ones in **[dict_base_settings.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/dict_base_settings.yaml)**.
 
 See example character [M1nty](https://github.com/altoiddealer/ad_discordbot/blob/main/example%20characters/M1nty.yaml#L46) for usage.
 
