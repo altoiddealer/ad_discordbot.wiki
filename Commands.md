@@ -45,7 +45,7 @@ These are invoked by typing "/" followed by the command.
 | **/toggle_auto_change_imgmodels** | This can turn on / turn off a feature which will automatically change Image Models |
 | **/toggle_tts** | Can be used to **disable TTS** or **re-enable TTS**. This cannot directly **enable TTS**, the bot must first be launched with a TTS client specified in **[config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml)** |
 
-<img width="950" alt="Screenshot 2024-03-25 210801" src="https://github.com/altoiddealer/ad_discordbot/assets/1613484/ad3f02fd-a5c6-4b45-a94b-9a385e3d7baa">
+<img width="952" alt="Screenshot 2024-08-09 214810" src="https://github.com/user-attachments/assets/0778a364-151a-4f40-b295-82a1ea1552a7">
 
 (/image command)
 
