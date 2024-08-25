@@ -89,8 +89,10 @@ Relevant to text generation (LLM):
 | text_joining       | string     | Relevant to all insertion methods except "replace"                                                  | ' ' |
 | change_character     | string             | Filename of character in /characters (do not include extension). That character's name, context, and state parameters will be used in LLM payload. | None |
 | swap_character     | string             | For (change/swap)_character: 'change' will trigger a persistent change. 'swap' will only change the character for the current interaction. | None |
+| filter_history_for | string | Applies before other "history" tags. Filters the history based on the name of a user or a (character/swap character). Includes the user/assistant exchange for matched items. | None |
 | load_history       | integer                    | 0 = default (all history included) / -1 = prompt excludes chat history / > 1 = llm only sees this many recent exchanges. | 0 |
-| save_history       | True/False        | Whether to save this interaction to history or not.                                                 | True |
+| save_history | True/False | Whether to save this interaction to history or not. | True |
+| include_hidden_history | true/false | If true, the history for this interaction will include ones previously hidden via 'save_history' tag, or toggled off via 'toggle as hidden' App Command | False |
 | state       | {dictionary}        | Update values for textgen-webui state parameters. Must be formatted as a dictionary.                                                 | None |
 | prefix_context | string  | Inserts text immediately before the 'context', joined by \n (new line). Multiple can accumulate. | None |
 | suffix_context | string  | Inserts text immediately after the 'context', joined by \n (new line). Multiple can accumulate. | None |
