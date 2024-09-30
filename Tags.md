@@ -77,6 +77,7 @@ Relevant to text generation (LLM):
 |--------------------|----------------------|----------------------------------------------------------------------------------------------------|----------|
 | should_gen_text       | True/False     | If LLM should generate text. If False and 'should_gen_image' is True, passes the user's text as prompt for image gen. | True |
 | should_send_text       | True/False     | If LLM should send generated text to channel. Mainly used for 'flows' tag. | True |
+| llm_censoring | True/False | True = blocks text from being generated | False |
 | begin_reply_with | string | The LLM will continue their reply from this. | None |
 | change_llmmodel | string | For (change/swap)_llmmodel: 'change' will trigger a persistent change. 'swap' will only change the LLM model for the current interaction. | None |
 | swap_llmmodel | string | Name of an LLM model (ei: 'Mistral-7B-OpenOrca-GPTQ'). Value 'None' will unload the LLM model! | None |
