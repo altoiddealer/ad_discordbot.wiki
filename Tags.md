@@ -56,6 +56,7 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 | To access the "id" needed for the following conditions, you must [enable Developer Mode](https://www.howtogeek.com/714348/how-to-enable-or-disable-developer-mode-on-discord/) (warning: Ads) for your account (`Account Settings > Advanced > Developer Mode`). | | These can be either one id, example: int / or a comma separated list, example: [int, int, int] |
 | for_guild_ids_only | int | Value is a 'server_id' number. Get this by right-clicking a Server and selecting "Copy Server ID". | None |
 | for_channel_ids_only | int | Value is a 'channel_id' number. Get this by right-clicking a channel (or DM) and selecting "Copy Channel ID" | None |
+| persist | int | Tags matched with `persist` will automatically re-apply for that many future requests, in the same channel, during the same "match phase", before the tag is checked normally again. Ignores `triggers`, **but NOT `random`**. `persist: -1` will make triggered tag persist forever. | None |
 
 ---
 
