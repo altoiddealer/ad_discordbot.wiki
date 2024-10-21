@@ -50,6 +50,7 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 | search_mode    | string              | Search method for trigger matching. 'user' = user prompt only / 'llm' = bot reply only / 'userllm' = search both for matches | userllm |
 | trigger        | string | Recommended for most tags (except 'global_tag_keys' and 'tag_preset_name'). | None |
 | Additional triggers (trigger1, trigger2, etc) | string | if using multiple trigger keys, a trigger phrase must match the search text from each one. The key names just need to start with 'trigger' and be unique, the order is unimportant | None |
+| only_with_tags | [list of strings] | A list of tag names (see `name` param). This condition will be True if any named tag was matched. (ex, `only_with_tags: ['imgmodel', '']`) | None |
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
@@ -64,6 +65,7 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 
 | tag name       | value type        | description                                               | default  |
 |----------------|----------------------|-----------------------------------------------------------|----------|
+| name | string | Used in print statements and some tag interactions. Required when using a 'persist' tag. | None |
 | send_user_image    | string              | Sends a local image to the channel. Value values: Image in '/user_images/' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (picks random img) | None |
 | flow        | dictionary | A dict of 'flow_steps'. When a 'flow' tag is triggered, it creates a message loop for each defined 'loop_step' | None |
 | flow_step | list         | The tags you want to apply in each flow step.  Without a trigger, they will auto-apply.  'format_prompt' is very useful in each flow_step | None |
