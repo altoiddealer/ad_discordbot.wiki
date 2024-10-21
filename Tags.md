@@ -50,7 +50,7 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 | search_mode    | string              | Search method for trigger matching. 'user' = user prompt only / 'llm' = bot reply only / 'userllm' = search both for matches | userllm |
 | trigger        | string | Recommended for most tags (except 'global_tag_keys' and 'tag_preset_name'). | None |
 | Additional triggers (trigger1, trigger2, etc) | string | if using multiple trigger keys, a trigger phrase must match the search text from each one. The key names just need to start with 'trigger' and be unique, the order is unimportant | None |
-| only_with_tags | [list of strings] | A list of tag names (see `name` param). This condition will be True if any named tag was matched. (ex, `only_with_tags: ['imgmodel', '']`) | None |
+| only_with_tags | [list of strings] | A list of tag names (see `name` param). This condition will be True if any named tag was matched. (ex, `only_with_tags: ['imgmodel', 'another tag name']`) | None |
 | random | float         | Chance for tag to process. 0.0 = 0% chance and 1.0 = 100% chance. | 1.0 |
 | case_sensitive | True/False         | If the triggers are case sensitive                        | False |
 | on_prefix_only | True/False         | If triggers must be matched at beginning of the searched text | False |
