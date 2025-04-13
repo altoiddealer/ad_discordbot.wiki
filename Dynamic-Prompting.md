@@ -156,7 +156,7 @@ Wildcards are placeholders that inject values from a file into your prompt.
 Create a file with the desired values and use double hashtags `##` to indicate the wildcard:
 
 ```
-##season## is coming
+##season is coming
 ```
 
 Assuming you have a seasons.txt file with the following content:
