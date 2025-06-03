@@ -1,4 +1,4 @@
-# Universal API Integration System for ad_discordbot
+# Universal API Integration System
 
 **[Overview](#overview)**
 
