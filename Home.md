@@ -1,14 +1,10 @@
-Wiki for ad_discordbot
-
-This is a work in progress so bear with me.
-
-
 * [Installation](./installation)
 
 * [Troubleshooting](./troubleshooting)
 
 |# Features:||
 | ----------------------------------------------------- | ------------------------------------------------------------ |
+| [Flexible Universal API System](./apis)  | Run virtually any API-enabled software with bot features  |
 | [Commands](./commands) | **/Slash Commands** and **Context Menu Commands** (right click menu) |
 | [Custom character properties](./custom-character-properties)  | Add depth/functionality to your characters  |
 | [Custom Behaviors](./behaviors)                 | Settings which can truly bring your character to life!  |
