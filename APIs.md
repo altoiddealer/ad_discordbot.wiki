@@ -48,6 +48,8 @@ Previously limited to specific software integrations, this new approach opens th
 
 ## Configuration
 
+**Click on any configuration topic for more information**
+
 ### [Bot API Functions](./bot-api-functions)
 
 **Defines APIs/endpoints for the bot's "main functions" (bot commands, message responses, etc). Only one "main client" allowed for each: ImgGen / TextGen / TTSGen**
