@@ -66,7 +66,9 @@ You can create/activate one time use Tags on-the-fly by using the syntax `[[ key
 | tag name       | value type        | description                                               | default  |
 |----------------|----------------------|-----------------------------------------------------------|----------|
 | name | string | Used in print statements and some tag interactions. Required when using a 'persist' tag. | None |
-| send_user_image    | string              | Sends a local image to the channel. Value values: Image in '/user_images/' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (picks random img) | None |
+| send_user_image    | string  | Sends a local image to the channel. Value values: Image in '/user_images/' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (picks random img) | None |
+| call_api    |  dictionary  | Refer to 'dict_api_settings.yaml'. Required: {endpoint_name: The Endpoint Name}. Recommended to include: {api_type: (imggen/ttsgen/textgen)} for 'main' APIs, or {api_name: The Client Name} for all others. Any endpoint params can be overridden in this dict. Payload can be updated with {input_data: {key: value, ...}}. | None |
+| run_workflow  |  dictionary  | Refer to 'dict_api_settings.yaml'. Runs a predefined workflow. Valid usage: {name: Name of the Workflow, (optional)input_data: {key1: value1, key2: value2, etc}}. For 'call_api' and 'run_workflow': Any string values can contain bot formtting syntax, ex: "{prompt}" will be replaced with the actual user's text. | None |
 | flow        | dictionary | A dict of 'flow_steps'. When a 'flow' tag is triggered, it creates a message loop for each defined 'loop_step' | None |
 | flow_step | list         | The tags you want to apply in each flow step.  Without a trigger, they will auto-apply.  'format_prompt' is very useful in each flow_step | None |
 | flow_step_loops | integer         | The number of times you want to loop a particular flow_step.                        | 0 |
@@ -105,7 +107,7 @@ Relevant to text generation (LLM):
 ---
 
 ## Image Generation Tags
-Relevant to Img generation (A1111/Forge):
+Relevant to Img generation:
 
 | tag name                | value type | description                                                                                                    | default  |
 |-------------------------|---------------|-----------------------------------------|----------|
@@ -113,7 +115,7 @@ Relevant to Img generation (A1111/Forge):
 | should_gen_image         | True/False  | If bot should generate an image using Stable Diffusion. The LLM's reply will be used as the img prompt, unless no LLM Model is loaded or 'should_gen_text' is False - in which case user message is prompt.    | False |
 | should_send_image         | True/False  | If bot should send generated image to channel. Mainly used for 'flows' tag.    | False |
 | change_imgmodel         | string  | For (change/swap)_imgmodel: 'change' will trigger a persistent change. 'swap' will only change the Img model for the current interaction    | None |
-| swap_imgmodel         | string  | Exact value for 'title' from [A1111/Forge API Get SD Models Endpoint](http://127.0.0.1:7860/docs#/default/get_sd_models_sdapi_v1_sd_models_get)  (ei: 'sdxl_epicrealismXL_v4Photoreal). Currently, API Img model unloading is bugged in both A1111/Forge so 'None' is NOT an option here.    | '' |
+| swap_imgmodel         | string  | A valid model name/value | '' |
 | img_censoring          | integer             | 0 = disabled / 1 = blur image / 2 = block image from being generated                                           | 0 |
 | positive_prompt        | string      | Text you may want to insert relative to the matched text in the image prompt.                                  | None |
 | positive_prompt_method | string         | Relevant to 'positive_prompt'. 'after' = insert value after matched text / 'before' = before text / 'replace' = replace text | after |
@@ -122,17 +124,16 @@ Relevant to Img generation (A1111/Forge):
 | negative_prompt_prefix | string      | Insert text at the beginning of the image negative prompt     | None |
 | negative_prompt        | string      | Insert text at the end of the image negative prompt ('_suffix' also works)        | None |
 | img_text_joining       | string          | Relevant to all insertion methods except "replace"       | ', ' |
-| last_img_payload | true or [list] | If value is 'true' (boolean), the last image payload will be applied. If a ['list', 'of', 'key_names'], it will only apply those key values from the last img payload. Note: This Tag is applied before other payload related tags. | None |
-| payload                 | {dictionary}  | Replacements for A1111/Forge payload. Must be formatted as a dictionary. | None |
+| payload                 | {dictionary}  | Replacements for active payload. Must be formatted as a dictionary. | None |
 | aspect_ratio   | string  | This a shortcut to dynamically set the payload width/height dimensions based on the current average dimensions. Valid values examples: '4:3', '16:9', '2:3', etc | None |
-| img_param_variances    | {dictionary}  | Randomization ranges for A1111/Forge payload parameters. Must be formatted as a dictionary.                          | None |
+| img_param_variances    | {dictionary}  | Randomization ranges for active payload parameters. Must be formatted as a dictionary.                          | None |
 | img2img | string   |  Uses a local image as img2img input. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
 | img2img_mask | string  |  AKA Inpainting. Won't have any effect without img2img also triggered. Should be a greyscale image. Value values: Image in 'user_images' (png/jpg/txt in base64) -OR- Directory name in '/user_images/' (Picks a random image or random image from random subdirectory)  | '' |
 
 ---
 
 ## ControlNet specific tags
-Relevant to Img generation (A1111/Forge):
+Relevant to Img generation (A1111/Forge/ReForge - not yet Supported for ComfyUI):
 
 | tag name          | value type | description                                                                                                                    | default |
 |-------------------|------------|-----------------------------------------|---------|
@@ -166,7 +167,7 @@ Relevant to Img generation (Forge ONLY):
 ---
 
 ## ReActor specific tags
-Relevant to Img generation (A1111/Forge):
+Relevant to Img generation (A1111/Forge/ReForge - not yet Supported for ComfyUI):
 
 | tag name      | value type | description                                                                                                                                                                               | default |
 |---------------|------------|------------------------------------------------------------------------------|---------|
