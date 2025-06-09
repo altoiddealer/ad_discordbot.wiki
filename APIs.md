@@ -30,11 +30,11 @@ Previously limited to specific software integrations, this new approach opens th
 
 **Click on any configuration topic for more information**
 
-### [Bot API Functions](./bot-api-functions)
+### [Bot API Functions](./APIs-‐-Bot-API-Functions)
 
 **Defines APIs/endpoints for the bot's "main functions" (bot commands, message responses, etc). Only one "main client" allowed for each: ImgGen / TextGen / TTSGen**
 
-### [All APIs](./all-apis)
+### [All APIs](./APIs-‐-All-APIs)
 
 **A list of ALL APIs/endpoints including ones being used for main functions, and non-main bot functions (via the Tags system / "user commands", etc)**
 
@@ -43,11 +43,11 @@ You may define any number of APIs and Endpoints here (a list of dictionaries), m
 
 'payload_type' is recommended for all POST/PUT methods. Valid types: json (default) / form / multipart (file) / query
 
-### [Presets](./api-presets)
+### [Presets](./APIs---Presets)
 
 Most 'dict' values in the config can include a 'preset_name' key (linked to a preset dict), to limit redundancy.
 
-### [Workflows](./api-workflows)
+### [Workflows](./APIs---Workflows)
 
 **For executing custom logic beyond default bahviors (ei: add additional post-processing from a 'post_txt2img' endpoint call). For non-main functions only (N/A to main functions)**
 
