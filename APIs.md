@@ -1,23 +1,3 @@
-# Universal API Integration System
-
-**[Overview](#overview)**
-
-**[Getting Started](#getting-started)**
-
-**[Configuration](#configuration)**
-
-**[API Client Format](#api-client-format)**
-
-**[Response Handling](#response-handling)**
-
-**[Using Tags and Workflows](#using-tags-and-workflows)**
-
-**[Examples](#examples)**
-
-**[Advanced](#advanced)**
-
----
-
 ## Overview
 
 This system allows any API-compatible software to be executed via [Tags](./tags), User Commands (upcoming feature) as well as hook into the bot's core features:
