@@ -28,7 +28,7 @@
 
    A number of user settings files will appear (copied in from **`/user_settings/`**) where you can customize the bot.
 
-   `config.yaml` , `dict_base_settings.yaml` , `dict_cmdoptions.yaml` , `dict_imgmodels.yaml` , `dict_tags.yaml`
+   `config.yaml` , `dict_api_settings.yaml`, `dict_base_settings.yaml` , `dict_cmdoptions.yaml` , `dict_imgmodels.yaml` , `dict_tags.yaml`
 
 ---
 
@@ -59,39 +59,48 @@
 
 ### Getting image responses from the bot
 
-(**A1111 or sd-webui-forge must be running!**)
+**An "ImgGen" API must be configured and enabled - See [APIs Configuration](https://github.com/altoiddealer/ad_discordbot/wiki/apis#configuration)**
 
 * By default, starting your request with "draw " or "generate " will trigger an image response via the Tags system (see **`dict_tags.yaml`**)
 
 * Use **/image** command to use your own prompt with advanced options
 
-### Getting TTS responses from the bot (Tested: alltalk_tts, coqui_tts, silero_tts, elevenlabs_tts)
+### Getting TTS responses from the bot
 
-1. **Install your TTS extension**.
+1. a. **A "TTSGen" API can be used if configured and enabled - See [APIs Configuration](https://github.com/altoiddealer/ad_discordbot/wiki/apis#configuration)**
 
-   **Follow the specific instructions for your TTS extension!!**
+   b. **Alternatively**: If bot is TGWUI enabled, TGWUI TTS extensions can also be used (Tested: alltalk_tts, coqui_tts, silero_tts, elevenlabs_tts)
 
-   Example instructions for **coqui_tts**:
+      <details>
+      <summary>TGWUI TTS Extension Usage Instructions</summary>
 
-   **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
+      **Install your TTS extension**.
 
-   Linux / Mac:
-   ```
-   pip install -r extensions/coqui_tts/requirements.txt
-   ```
+      **Follow the specific instructions for your TTS extension!!**
 
-   Windows:
-   ```
-   pip install -r extensions\coqui_tts\requirements.txt
-   ```
+      Example instructions for **coqui_tts**:
+
+      **Run the .cmd file** in text-generation-webui directory (**ex: cmd_windows.bat**), and performing the following commands:
+
+      Linux / Mac:
+      ```
+      pip install -r extensions/coqui_tts/requirements.txt
+      ```
+
+      Windows:
+      ```
+      pip install -r extensions\coqui_tts\requirements.txt
+      ```
+
+      If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
+
+      </details>
 
 2. Ensure that your bot has sufficient permissions to access the Voice channel and/or upload files (From your bot invite/Discord Developer portal, and your Discord server/channel settings)
 
-3. Configure **config.yaml** in the section **discord** > **tts_settings**
+3. Configure the **ttsgen** section in **config.yaml**
 
-4. If necessary, model file(s) should download on first launch of the bot.  If not, then first launch textgen-webui normally and enable the extension.
-
-5. **Your characters can have their own settings including voices!  See example character M1nty for usage**
+4. **Your characters can have their own settings including voices!  See example character M1nty for usage**
 
 ---
 
