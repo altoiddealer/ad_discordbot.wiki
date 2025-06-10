@@ -57,32 +57,14 @@ When used (for example in an Endpoint) any key values explicitly defined there w
 
 </details>
 
-### [Workflows](./APIs---Workflows)
+### [Workflows](./APIs-‐-Workflows)
 
 **For executing custom logic beyond default Endpoint behaviors (ei: add additional post-processing from a 'post_txt2img' endpoint call). For non-main functions only (N/A to main functions)**
 
 ---
 
-## Response Handling
-
-## Using Tags and Workflows
+## Using Tags for API Calls and Workflows
 
 - Triggering APIs via Tags
+
 - Workflow Syntax and Logic
-
-## Examples
-
-- Example: Image Generation
-- Example: Translation Workflow
-
-## Advanced Topics
-
-- Preset Injection
-
-- Error Handling
-
-- File Saving and Decoding
-
-## FAQ & Troubleshooting
-
-## Changelog
