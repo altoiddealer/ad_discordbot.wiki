@@ -40,10 +40,7 @@ Previously limited to specific software integrations, this new approach opens th
 
 **A list of ALL APIs/endpoints including ones being used for main functions, and non-main bot functions (via the Tags system / "user commands", etc)**
 
-You may define any number of APIs and Endpoints here (a list of dictionaries), making them available to use for various bot functions,
-  including the "main" apis above, the Tags system (dict_tags.yaml), planned "user commands" feature (not yet implemented), etc.
-
-'payload_type' is recommended for all POST/PUT methods. Valid types: json (default) / form / multipart (file) / query
+You may define any number of APIs and their Endpoints, making them available to use for various bot functions
 
 ### Presets
 
