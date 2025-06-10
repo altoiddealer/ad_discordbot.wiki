@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 **StepExecutor** is the processing system used by both **API Endpoint `response_handling`** and **Workflows**
 
@@ -10,8 +10,56 @@
   - Step results / extracted values can be stored via `save_as`
   - Context values, Bot Variables, even Websocket variables can be used anywhere in the system **which will automatically resolve to their actual values**
 
-## Steps
+---
 
-### `group` Step
+# Steps
 
+## Iterative Steps
 
+### `group`
+
+### `for_each`
+
+---
+
+## `save` Step
+
+---
+
+## `prompt_user` Step
+
+---
+
+## Data Manipulation Steps
+
+### `pass`
+
+### `extract_key`
+
+### `extract_values`
+
+### `return`
+
+### `type`
+
+### `cast`
+
+### `map`
+
+### `regex`
+
+---
+
+## API Related Steps
+
+### `call_api`
+
+### `track_progress`
+
+### `poll_api`
+
+---
+
+## Other Steps
+
+### `decode_base64`
