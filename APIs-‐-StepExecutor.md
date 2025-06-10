@@ -49,7 +49,6 @@ Can override what is typically returned by a Step.
 |--------|---------|
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#save)** | Saves input data to a file |
-| **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#prompt_user)** | Prompts the user for input via Discord message interaction. Files (image, video, autio, etc) are read as a `io.BytesIO` object |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
 | **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts and lists) based on a specified path |
 | **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
@@ -131,26 +130,6 @@ Saves input data to a file
 "format": file_format,
 "name": file_name,
 "data": the_original_input_data}
-```
-
----
-
-## `prompt_user`
-
-Prompts the user for input via Discord message interaction. Files (image, video, autio, etc) are read as a `io.BytesIO` object.
-
-**Tip**: Passing the resulting file object into a **`save`** step can be useful for further processing (getting a file path to send to an API, etc).
-
-| Parameter  | Value Type  | Description | Default  |
-|--------|---------|---------|---------|
-| prompt | string | The message the bot will send to the user | "Please respond." |
-| type | string | Valid values: `text`, `file` | |
-| timeout | int | How long it should wait to receive the input before cancelling | 60 |
-
-**Returns** dictionary
-
-```
-{"file": file_obj, "filename": filename}
 ```
 
 ---
