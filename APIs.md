@@ -49,7 +49,7 @@ Most 'dict' values in the config can include a 'preset_name' key (linked to a pr
 
 ### [Workflows](./APIs---Workflows)
 
-**For executing custom logic beyond default bahviors (ei: add additional post-processing from a 'post_txt2img' endpoint call). For non-main functions only (N/A to main functions)**
+**For executing custom logic beyond default Endpoint behaviors (ei: add additional post-processing from a 'post_txt2img' endpoint call). For non-main functions only (N/A to main functions)**
 
 ---
 
