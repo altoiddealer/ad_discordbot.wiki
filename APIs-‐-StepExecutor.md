@@ -43,6 +43,28 @@ Can override what is typically returned by a Step.
 
 # Steps
 
+## Quick Reference
+
+| Step Name | Description |
+|--------|---------|
+| **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
+| **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#save)** | Saves input data to a file |
+| **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#prompt_user)** | Prompts the user for input via Discord message interaction. Files (image, video, autio, etc) are read as a `io.BytesIO` object |
+| **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
+| **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#extract_key)**  | Retrieves a nested value from a data structure (dicts and lists) based on a specified path |
+| **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
+| **[return](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
+| **[type](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#type)** | Converts the input data to a specified target type. |
+| **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
+| **[map](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#map)** | Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value |
+| **[regex](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#regex)** | Extracts text from an input string using a regular expression pattern. It returns the first captured group if one exists, or the entire match if not. |
+| **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#call_api)** | Performs an API call, and returns the result. |
+| **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
+| **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
+| **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#decode_base64)** | Decodes a Base64-encoded string into raw bytes|
+
+---
+
 ## Iterative Steps
 
 ### `group`
