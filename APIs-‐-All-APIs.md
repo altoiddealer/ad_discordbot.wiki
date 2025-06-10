@@ -21,8 +21,8 @@ Create a list of APIs by duplicating / editing the examples, and referring to in
 | default_headers | dict | Can set the default headers for all endpoints. Can be overridden by Endpoints | {Content-Type: application/json} |
 | default_timeout | int | Can set the default timeout for all endpoints. Can be overridden by Endpoints | 60 |
 | auth | dict | Expected format: `{username: myuser, password: mypass}`. Uses aiohttp.BasicAuth() | None |
-| websocket | dict | Configuration for a websocket connection. [See below](#/Client-Websocket-Config) | None |
-| endpoints | list | A list of Endpoint definitions (dictionaries) | [] |
+| websocket | dict | Configuration for a websocket connection. **More details below**. | None |
+| endpoints | list | A list of Endpoint definitions (dictionaries). **More details below** | [] |
 
 ---
 
