@@ -1,6 +1,8 @@
 ## Overview
 
-This system allows any API-compatible software to be executed via [Tags](./tags), User Commands (upcoming feature) as well as hook into the bot's core features:
+This system allows any API-compatible software to be executed via the [Tags System](./tags) and User Commands (upcoming feature).
+
+**APIs can also be configured to hook into the bot's core features**:
 
 - Image Generation
 
@@ -43,21 +45,26 @@ You may define any number of APIs and Endpoints here (a list of dictionaries), m
 
 'payload_type' is recommended for all POST/PUT methods. Valid types: json (default) / form / multipart (file) / query
 
-### [Presets](./APIs---Presets)
+### Presets
 
-Most 'dict' values in the config can include a 'preset_name' key (linked to a preset dict), to limit redundancy.
+Any dictionary value in `dict_api_settings.yaml` can be updated via **Presets** to limit redundancy.
+
+Simply define the preset in the `presets` section, then link it by name wherever you want it injected.
+
+When used (for example in an Endpoint) any key values explicitly defined there will override values from the preset.
+
+<details>
+<summary>Screenshot</summary>
+
+<img width="770" alt="Screenshot 2025-06-09 213940" src="https://github.com/user-attachments/assets/11a7428a-6400-43f0-b9ea-60b9ffaf1b36" />
+
+</details>
 
 ### [Workflows](./APIs---Workflows)
 
 **For executing custom logic beyond default Endpoint behaviors (ei: add additional post-processing from a 'post_txt2img' endpoint call). For non-main functions only (N/A to main functions)**
 
 ---
-
-## API Client Format
-
-- Endpoints
-- Headers / Auth
-- WebSocket
 
 ## Response Handling
 
