@@ -106,11 +106,92 @@ Prompts the user for input via Discord message interaction. Files (image, video,
 
 ### `pass`
 
+Does nothing. Can be useful when you simply want to use a **meta parameter**
+
+---
+
 ### `extract_key`
+
+Retrieves a nested value from a data structure (dicts and lists) based on a specified path. The path is expressed as a dot/bracket notation string (e.g., `"a.b[0].c"`), and can optionally return a default value if the path is invalid or inaccessible.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| path | string | The path to the value expressed as a dot/bracket notation string (ex: `"user.name[0]"` |  |
+| default | string | (optional) The default value to return if the path is not found. can be a "{context_variable}" |  |
+
+**Returns**: `Any` - The extracted value, or the **default** value
+
+<details>
+<summary>Example Usage</summary>
+
+Scenario:
+
+```
+data = {
+    "user": {
+        "name": ["Alice", "Bob"],
+        "profile": {
+            "age": 30
+        }
+    }
+}
+```
+
+**Example 1:**
+
+`path: "user.name[1]"`
+
+Returns: `"Bob"`
+
+**Example 2:**
+
+`path: "user.profile.age"`
+
+Returns: `30`
+
+**Example 3:**
+
+```
+path: "user.address"
+default: "Unknown"
+```
+
+Returns: `"Unknown"`
+
+</details>
+
+---
 
 ### `extract_values`
 
+Applies **`extract_key`** to build a new dictionary using user-defined key names for the extracted values.
+
+The dictionary can be stored to Context. Each item can then be resolved in future steps using dot/bracket notation.
+
+Example Usage:
+
+```
+- extract_values:
+    image: data.image
+    description: data.description
+  save_as: image_data
+  log: true
+
+printed in cmd log: 'image_data': {'image': <the image data>, 'description': <the image description>}
+
+```
+
+---
+
 ### `return`
+
+Helpful for passing a specific variable from saved Context as input to the next step.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| return | string | The name of a context variable (not expressed in dot/bracket notation |  |
+
+```
 
 ### `type`
 
