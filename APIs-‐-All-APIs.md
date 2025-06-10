@@ -9,24 +9,39 @@ This section of the [dict_api_settings.yaml](https://github.com/altoiddealer/ad_
 
 ## Usage Instructions:
 
-Create a list of APIs by duplicating / editing the examples.
+Create a list of APIs by duplicating / editing the examples, and referring to information below.
 
-### Parameters
+### Client Parameters
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
-| name | string | The name to be linked to bot functions / tags / workflow steps | |
+| name | string | The name to be linked to bot functions / tags / workflow steps | Required |
 | enabled | bool | Whether the API should initialize enabled. Can be toggled during runtime via `/toggle_api` | True |
-| url | string | The base URL path. Endpoints will complete the routing path | |
-| default_headers | dict | Can set the default headers for all endpoints. Can be overridden by Endpoints | {} |
-| default_timeout | dict | Can set the default timeout for all endpoints. Can be overridden by Endpoints | {} |
-| auth | 
-self.auth = auth
-self.endpoints: dict[str, Endpoint] = {}.name = name
-self.session:Optional[aiohttp.ClientSession] = None
-self.enabled = enabled
-self.url = url.rstrip("/")
-self.default_headers = default_headers or {}
-self.default_timeout = default_timeout
-self.auth = auth
-self.endpoints: dict[str, Endpoint] = {}
+| url | string | The base URL path. Endpoints will complete the routing path | Required |
+| default_headers | dict | Can set the default headers for all endpoints. Can be overridden by Endpoints | {Content-Type: application/json} |
+| default_timeout | int | Can set the default timeout for all endpoints. Can be overridden by Endpoints | 60 |
+| auth | dict | Expected format: `{username: myuser, password: mypass}`. Uses aiohttp.BasicAuth() | None |
+| websocket | dict | Configuration for a websocket connection. See [Websocket Configuration](./APIs---Websocket-Config) | None |
+| endpoints | list | A list of Endpoint definitions (dictionaries) | [] |
+
+---
+
+### Endpoint Parameters
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| name | string | The name to be linked to bot functions / tags / workflow steps | Required |
+| path | string | Completes the url from the client url to the endpoint route | |
+| method | string | GET / POST / PUT  **Tip**: If value is `null` (None), calling the Endpoint will simply "return" the payload.  Useful for creating your own API responses locally and feeding preconfigured information into `response_handling` | "GET" |
+| headers | dict | Will override `default_headers` if set in Client | {Content-Type: application/json} |
+| timeout | int | Will override `default_timeout` if set in Client | 60 |
+| retry | int | Number of times to retry on failure | 0 |
+| concurrency_limit | int | Limits the number of simultaneous requests being executed by an Endpoint | None |
+| response_type | string | Recommended for POST/PUT methods. Valid types: `json` / `text` / `bytes` / `binary` / `image` / `base64` / `base64_json` / `csv` / `yaml` / `html` | "json" |
+| payload_type | string | Valid types: `json` / `form` / `multipart` / `query` / `any`. If not specified, bot will try to infer the correct type | "any" |
+| payload_base | string / dict | The base payload that may be updated by the bot before submitting to API. Read about the bot's [Payload Injection method](./APIs---Payload-Injection).  Value can be: (1.) Filename for a .json / .yaml / .yml in `/user/payloads/` (2.) A dictionary value (3.) The name of another Endpoint with a "GET" method | None |
+| stream | bool | Whether response is streaming. **Not yet implemented** | False |
+| response_handling | list | A list of processing steps executed on every response from the endpoint, using [StepExecutor](./StepExecutor). Can be extended via [Workflows](./APIs---Workflows). | [] |
+
+---
+
