@@ -47,7 +47,7 @@ Can override what is typically returned by a Step.
 
 | Step Name | Description |
 |--------|---------|
-| **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
+| **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#save)** | Saves input data to a file |
 | **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#prompt_user)** | Prompts the user for input via Discord message interaction. Files (image, video, autio, etc) are read as a `io.BytesIO` object |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
