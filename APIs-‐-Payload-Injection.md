@@ -1,5 +1,7 @@
 **ad_discordbot** has a flexible and sensible payload management system which can inject dynamic bot variables into unknown / complex payload structures.
 
+**This system is generally not necessary for A1111-like APIs (A1111 / Forge / ReForge) as their payload structure is simple and internal handling already manages it correctly**
+
 ---
 
 ### Payload Overrides Utility
