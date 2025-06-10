@@ -10,6 +10,10 @@ There is a utility to help get you started in `/utils/inject_bot_vars_to_payload
 
 Simply drag-and-drop your payload files onto the `inject_values.bat` and it will try finding matching key names to swap in the placeholder values.  It will also add a `__overrides__` dict populated with default values.  Or, copy/paste this from one of the example payloads (`/examples/payloads/`).
 
+The utility outputs a new version of the file suffixed with `_updated` as well as a log file detailing what was modified in the file.
+
+![New Util](https://github.com/user-attachments/assets/10600659-46fd-432f-9574-e4f5da11c0c9)
+
 ---
 
 ### How the System Works
