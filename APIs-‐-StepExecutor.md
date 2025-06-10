@@ -12,6 +12,35 @@
 
 ---
 
+## Meta Parameters
+
+Any Step can include Meta parameters, set as top level items in each step dictionary (not nested in each "step config")
+
+<img width="751" alt="Screenshot 2025-06-10 132104" src="https://github.com/user-attachments/assets/61384e80-9e17-4cce-a949-cfbdd2d1f633" />
+
+### `save_as` (string)
+
+Saves the result into a **Context dictionary** using the given key name
+
+Saved values can then be injected anywhere using `{this_syntax}`.
+
+The script can also convert a string value like this into actual python value: `"{some_key: {saved_value}}"` - this will be turned into an actual dictionary object with the resolved value from context `{'some_key': <the value previously saved to context as 'saved_value'>}`
+
+
+### `log` (bool)
+
+Provides additional logging for a step. Useful for debugging
+
+### `returns` (string)
+
+Can override what is typically returned by a Step. 
+
+- `"data"` (default) the Step result
+- `"input"` the original input to the Step
+- `"context"` the entire stored context dictionary
+
+---
+
 # Steps
 
 ## Iterative Steps
@@ -87,6 +116,8 @@ Saves input data to a file
 ## `prompt_user`
 
 Prompts the user for input via Discord message interaction. Files (image, video, autio, etc) are read as a `io.BytesIO` object.
+
+**Tip**: Passing the resulting file object into a **`save`** step can be useful for further processing (getting a file path to send to an API, etc).
 
 | Parameter  | Value Type  | Description | Default  |
 |--------|---------|---------|---------|
@@ -191,28 +222,212 @@ Helpful for passing a specific variable from saved Context as input to the next 
 |-----------|----------------|-------------------------------------------|----------|
 | return | string | The name of a context variable (not expressed in dot/bracket notation |  |
 
-```
+---
 
 ### `type`
 
+Converts the input data to a specified target type.  For "bool": "true", `1`, and "yes" will return `True` otherwise `False`
+
+Valid types: "int", "float", "str", "bool"
+
+Example usage:
+
+`- type: "int"` - Would convert the input value to an integer
+
+---
+
 ### `cast`
+
+Like **`type`** except it can convert multiple dictionary value types at once.
+
+<details>
+<summary>Example Usage</summary>
+
+Example scenario:
+
+`data = {"age": "30", "height": "5.8", "name": 123, "active": "yes"}`
+
+```
+- cast:
+    age: "int"
+    height: "float"
+    name: "str"
+    active: "bool"
+```
+
+Output:
+```
+{
+   "age": 30,           # converted to int
+   "height": 5.8,       # converted to float
+   "name": "123",       # converted to str
+   "active": True       # converted to bool ("yes" → True)
+ }
+
+```
+</details>
+
+---
 
 ### `map`
 
+Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value:
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| key | string | Defines the key to use in the resulting dictionary |  |
+
+<details>
+<summary>Example Usage</summary>
+
+data = ["apple", "banana", "cherry"]
+
+```
+- map:
+    as: "dict"
+    key: "fruit"
+```
+
+Returns: `[{"fruit": "apple"}, {"fruit": "banana"}, {"fruit": "cherry"}]`
+
+</details>
+
+---
+
 ### `regex`
+
+Extracts text from an input string using a regular expression pattern. It returns the first captured group if one exists, or the entire match if not.
+
+**Behavior**: Uses `re.search`, which returns the first match anywhere in the string. Safely handles missing matches and avoids exceptions.
+
+**Returns**: The first capturing group (group(1)) if the pattern contains any capturing groups.  Otherwise, the full matched string (group(0)). If no match is found, logs a warning and returns the original data.
+
+<details>
+<summary>Example Usage</summary>
+
+Example 1:
+
+data = "Order #12345 received"
+
+`- regex: r"#(\d+)"`
+
+Returns: `"12345"` (captures group 1)
+
+---
+
+Example 2:
+
+data = "Email: user@example.com"
+
+`- regex: r"\w+@\w+\.\w+"`
+
+Returns: `"user@example.com"` (no group, returns full match)
+
+---
+
+Example 3:
+
+data = "Hello world"
+
+`- regex: r"ID: (\d+)"`
+
+Returns: `"Hello world"` (no match found, logs warning and returns original data)
+
+</details>
 
 ---
 
 ## API Related Steps
 
+For these Steps, **any [Endpoint Parameters](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters) can be included in addition to the inputs defined here**, which will override the configured Endpoint behaviors for the Step interaction.
+
 ### `call_api`
+
+Performs an API call, and returns the result.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. |  |
+| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
+| endpoint_name | string | (required) the name of the Endpoint. `endpoint` may be used alternatively. |  |
+
+**Returns**: Result is dependent on the Endpoint configuration / extra API Endpoint parameters included.
+
+---
+
+### `poll_api`
+
+Like **`call_api`** except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped.
+
+**Uses same parameters as `call_api` with a few additions**
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| return_values | dict | A dict where keys are output keys, and values are paths to extract values from the response, using the same mechanism/syntax as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) |  |
+| interval | float | How frequently (in seconds) to call the API | 1.0 |
+| duration | int | If specified, will stop polling after the given timeframe | -1 (not factored) |
+| num_yields | int | If specified, will stop polling after the given number of API calls | -1 (not factored) |
+
+**Returns**: A list of the results from the API calls, dependent on the Endpoint configuration / extra API Endpoint parameters included.
+
+---
 
 ### `track_progress`
 
-### `poll_api`
+Polls an endpoint while sending a progress Embed to discord.
+
+Like **`poll_api`** except specialized for purpose of tracking progress from a previous or concurrent **`call_api`** step.
+
+If `max_key` is specified, progress is interpreted as a step count and normalized as (progress / max). Otherwise, progress is assumed to be a float between 0.0 and 1.0.
+ 
+**Uses same parameters as `call_api` and `poll_api` with a few additions**
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| progress_key | string | Uses same mechanism as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) to get the progress value from API response | "progress" |
+| max_key | string | (optional) Also uses extract_key. If applicable, should return the maximum value of "progress" | |
+| eta_key | string | (optional) Also uses extract_key. If applicable, discord embed will include the ETA value. | |
+| message | string | (optional) Message for the discord embed | "Generating" |
+| completion_condition | dict | A data structure which must be matched in a response to signify that the progress being tracked is completed | |
+| use_ws | bool | Controls whether the polling method is via http or the Client's Websocket (which must be properly configured in Client config) | False |
+| type_filter | list of strings | (Websocket only) Message types to be analyzed. Types not in the list are ignored. | `["progress", "executed"]` |
+| data_filter | dict | (Websocket only) Required key-values in the **data** field. | `None` |
+
+
+<details>
+<summary>Complete Websocket example including a call_api step</summary>
+
+```
+- call_api:
+    api_name: ComfyUI
+    endpoint_name: Prompt
+    payload_type: json
+    input_data:
+      prompt: "{prompt}"
+  save_as: prompt_id
+- track_progress:
+    client_name: ComfyUI
+    progress_key: data.value # Required. dot notation gets the value nested in "data"
+    max_key: data.max        # Optional. If applicable, should return the maximum value of "progress".
+    eta_key: null            # Optional. If applicable, discord embed will include the ETA value.
+    message: Generating a video # message for the discord embed
+    completion_condition:       # Optional: All key/values must be matched to stop fetching progress
+      type: executed
+      data: {prompt_id: "{prompt_id}"}
+    # websocket exclusive values
+    use_ws: True
+    type_filter: [progress, executed]   # ignores other message types
+    data_filter: {prompt_id: "{prompt_id}"} # must '.get()' these key/values
+```
+
+</details>
 
 ---
 
 ## Other Steps
 
 ### `decode_base64`
+
+Decodes a Base64-encoded string into raw bytes. For convenience, checks for a data URI (e.g., `"data:image/png;base64,..."`) and splits it, using only the part after the comma for decoding.
+
+**Returns**: bytes
