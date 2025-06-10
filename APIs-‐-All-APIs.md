@@ -18,8 +18,8 @@ Create a list of APIs by duplicating / editing the examples, and referring to in
 | name | string | The name to be linked to bot functions / tags / workflow steps | Required |
 | enabled | bool | Whether the API should initialize enabled. Can be toggled during runtime via `/toggle_api` | True |
 | url | string | The base URL path. Endpoints will complete the routing path | Required |
-| default_headers | dict | Can set the default headers for all endpoints. Can be overridden by Endpoints | {Content-Type: application/json} |
-| default_timeout | int | Can set the default timeout for all endpoints. Can be overridden by Endpoints | 60 |
+| default_headers | dict | Set the default headers for all endpoints. Can be overridden by Endpoints | {Content-Type: application/json} |
+| default_timeout | int | Set the default timeout for all endpoints. Can be overridden by Endpoints | 60 |
 | auth | dict | Expected format: `{username: myuser, password: mypass}`. Uses aiohttp.BasicAuth() | None |
 | websocket | dict | Configuration for a websocket connection. **More details below**. | None |
 | endpoints | list | A list of Endpoint definitions (dictionaries). **More details below** | [] |
@@ -102,7 +102,7 @@ Placeholder | Description | Source
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
 | name | string | The name to be linked to bot functions / tags / workflow steps | Required |
-| path | string | Completes the url from the client url to the endpoint route | |
+| path | string | Completes the url from the client url to the endpoint route. Can include one or more `{}` which can have dynamic values formatted into it via the **path_vars** parameter (ex: `path: "/history/{}"`| |
 | method | string | GET / POST / PUT  **Tip**: If value is `null` (None), calling the Endpoint will simply "return" the payload.  Useful for creating your own API responses locally and feeding preconfigured information into `response_handling` | "GET" |
 | headers | dict | Will override `default_headers` if set in Client | {Content-Type: application/json} |
 | timeout | int | Will override `default_timeout` if set in Client | 60 |
