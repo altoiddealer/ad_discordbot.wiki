@@ -219,6 +219,10 @@ Example Usage:
 
 printed in cmd log: 'image_data': {'image': <the image data>, 'description': <the image description>}
 
+The value for 'image' (Saved to context in the 'image_data' dict) can then be resolved into another field like this:
+
+image: "{image_data.image}"
+
 ```
 
 ---
