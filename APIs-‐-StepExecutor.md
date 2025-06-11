@@ -24,7 +24,7 @@ Saves the result into a **Context dictionary** using the given key name
 
 Saved values can then be injected anywhere using `{this_syntax}`.
 
-The script can also convert a string value like this into actual python value: `"{some_key: {saved_value}}"` - this will be turned into an actual dictionary object with the resolved value from context `{'some_key': <the value previously saved to context as 'saved_value'>}`
+The script can also convert a string value like this into actual python value: `"{some_key: {saved_value}}"` - this will be turned into an actual dictionary object with the resolved value from context `{'some_key': \<the value previously saved to context as 'saved_value'\>}`
 
 ### `returns` (string)
 
@@ -348,9 +348,22 @@ Returns: `"Hello world"` (no match found, logs warning and returns original data
 
 ## API Related Steps
 
-For these Steps, **any [Endpoint Parameters](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters) can be included in addition to the inputs defined here**, which will override the configured Endpoint behaviors for the Step interaction.
+(Except for `get_payload`): For these Steps, **any [Endpoint Parameters](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters) can be included in addition to the inputs defined here**, which will override the configured Endpoint behaviors for the Step interaction.
 
 **IMPORTANT** For non-websocket API calls: Unless config `input_data: null`, the bot _will_ send the current "result" / defined input.
+
+### `get_api_payload`
+
+Gets the `base_payload` from an API Endpoint.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
+| endpoint_name | string | (required) the name of the Endpoint. `endpoint` may be used alternatively. |  |
+
+**Returns**: The Endpoint's `base_payload`.
+
+---
 
 ### `call_api`
 
@@ -358,7 +371,7 @@ Performs an API call, and returns the result.
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
-| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | <last step result> |
+| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | \<last step result\> |
 | init_payload | bool | (optional) If True: overrides `input_data`; fetches the `base_payload` from the Endpoint; tries [resolving internal variables](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection) before sending to API | False |
 | client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
 | endpoint_name | string | (required) the name of the Endpoint. `endpoint` may be used alternatively. |  |
@@ -376,6 +389,7 @@ Like **`call_api`** except that it repeatedly calls the API, collecting each res
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
 | | | **All of the parameters for `call_api` are applicable here, additionally:** | |
+| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | \<last step result\> |
 | return_values | dict | A dict where keys are output keys, and values are paths to extract values from the response, using the same mechanism/syntax as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) |  |
 | interval | float | How frequently (in seconds) to call the API | 1.0 |
 | duration | int | If specified, will stop polling after the given timeframe | -1 (not factored) |
@@ -398,6 +412,7 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
 | | | **All of the parameters for `call_api` and `poll_api` are applicable here, additionally:** | |
+| input_data | Any | (optional) The input value to send to the API. **If not specified, defaults to `None`** | `None` |
 | progress_key | string | Uses same mechanism as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) to get the progress value from API response | "progress" |
 | max_key | string | (optional) Also uses extract_key. If applicable, should return the maximum value of "progress" | |
 | eta_key | string | (optional) Also uses extract_key. If applicable, discord embed will include the ETA value. | |
