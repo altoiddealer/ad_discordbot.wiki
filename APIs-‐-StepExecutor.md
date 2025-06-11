@@ -342,13 +342,16 @@ Returns: `"Hello world"` (no match found, logs warning and returns original data
 
 For these Steps, **any [Endpoint Parameters](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters) can be included in addition to the inputs defined here**, which will override the configured Endpoint behaviors for the Step interaction.
 
+**IMPORTANT** For non-websocket API calls: Unless config `input_data: null`, the bot _will_ send the current "result" / defined input.
+
 ### `call_api`
 
 Performs an API call, and returns the result.
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
-| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. |  |
+| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | <last step result> |
+| init_payload | bool | (optional) If True: overrides `input_data`; fetches the `base_payload` from the Endpoint; tries [resolving internal variables](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection) before sending to API | False |
 | client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
 | endpoint_name | string | (required) the name of the Endpoint. `endpoint` may be used alternatively. |  |
 
