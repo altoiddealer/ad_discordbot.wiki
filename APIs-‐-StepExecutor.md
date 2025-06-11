@@ -367,6 +367,7 @@ Like **`call_api`** except that it repeatedly calls the API, collecting each res
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
+| | | **All of the parameters for `call_api` are applicable here, additionally:** | |
 | return_values | dict | A dict where keys are output keys, and values are paths to extract values from the response, using the same mechanism/syntax as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) |  |
 | interval | float | How frequently (in seconds) to call the API | 1.0 |
 | duration | int | If specified, will stop polling after the given timeframe | -1 (not factored) |
@@ -388,6 +389,7 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
+| | | **All of the parameters for `call_api` and `poll_api` are applicable here, additionally:** | |
 | progress_key | string | Uses same mechanism as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)** (dot/bracket notation) to get the progress value from API response | "progress" |
 | max_key | string | (optional) Also uses extract_key. If applicable, should return the maximum value of "progress" | |
 | eta_key | string | (optional) Also uses extract_key. If applicable, discord embed will include the ETA value. | |
