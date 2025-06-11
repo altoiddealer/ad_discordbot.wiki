@@ -16,6 +16,8 @@
 
 Any Step can include Meta parameters, set as top level items in each step dictionary (not nested in each "step config")
 
+**Meta Parameters are applied in the following order:** `on_error` -> `save_as` -> `returns` -> `log`
+
 <img width="751" alt="Screenshot 2025-06-10 132104" src="https://github.com/user-attachments/assets/61384e80-9e17-4cce-a949-cfbdd2d1f633" />
 
 ### `save_as` (string)
