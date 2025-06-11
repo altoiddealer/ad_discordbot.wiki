@@ -26,11 +26,6 @@ Saved values can then be injected anywhere using `{this_syntax}`.
 
 The script can also convert a string value like this into actual python value: `"{some_key: {saved_value}}"` - this will be turned into an actual dictionary object with the resolved value from context `{'some_key': <the value previously saved to context as 'saved_value'>}`
 
-
-### `log` (bool)
-
-Provides additional logging for a step. Useful for debugging
-
 ### `returns` (string)
 
 Can override what is typically returned by a Step. 
@@ -38,6 +33,19 @@ Can override what is typically returned by a Step.
 - `"data"` (default) the Step result
 - `"input"` the original input to the Step
 - `"context"` the entire stored context dictionary
+- `"a key name"` If the step result is a dict, you can return a top-level key value from it.  For deeper values just use [extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)
+
+### `log` (bool)
+
+Provides additional logging for a step. Useful for debugging
+
+### `on_error` (string)
+
+Allows gracefully handling exceptions without aborting StepExecutor
+
+- `"raise"` (default) raises Exception (aborts StepExecutor)
+- `"skip"` returns the input value to the next step.
+- `"default"` A specific value to return for the next step.
 
 ---
 
