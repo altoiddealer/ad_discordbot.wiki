@@ -42,20 +42,11 @@ Previously limited to specific software integrations, this new approach opens th
 
 You may define any number of APIs and their Endpoints, making them available to use for various bot functions
 
-### Presets
+### [Presets](./APIs-‐-Presets)
 
 Any dictionary value in `dict_api_settings.yaml` can be updated via **Presets** to limit redundancy.
 
-Simply define the preset in the `presets` section, then link it by name wherever you want it injected.
-
-When used (for example in an Endpoint) any key values explicitly defined there will override values from the preset.
-
-<details>
-<summary>Screenshot</summary>
-
-<img width="770" alt="Screenshot 2025-06-09 213940" src="https://github.com/user-attachments/assets/11a7428a-6400-43f0-b9ea-60b9ffaf1b36" />
-
-</details>
+"Steps" lists can also be bundled up into presets and injected in-line into `response_handling` and `workflows`
 
 ### [Workflows](./APIs-‐-Workflows)
 
