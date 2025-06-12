@@ -60,8 +60,9 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#save)** | Saves input data to a file |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
-| **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts and lists) based on a specified path |
+| **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
 | **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
+| **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
 | **[return](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
 | **[type](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#type)** | Converts the input data to a specified target type. |
 | **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
@@ -158,7 +159,7 @@ Retrieves a nested value from a data structure (dicts and lists) based on a spec
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
-| path | string | The path to the value expressed as a dot/bracket notation string (ex: `"user.name[0]"` |  |
+| path | string | The path to the value expressed as a dot/bracket notation string (ex: `"user.name[1]"` / `"[0].images"`) |  |
 | default | string | (optional) The default value to return if the path is not found. can be a "{context_variable}" |  |
 
 **Returns**: `Any` - The extracted value, or the **default** value
@@ -226,6 +227,19 @@ The value for 'image' (Saved to context in the 'image_data' dict) can then be re
 image: "{image_data.image}"
 
 ```
+
+---
+
+### `set_key`
+
+Sets a value within a data structure (dicts/lists) based on a specified path. The path is expressed using the same dot/bracket notation string as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor#extract_key)**  (e.g., `"a.b[0].c"`).
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| path | string | The path to the value expressed as a dot/bracket notation string (ex: `"user.name[1]"` / `"[0].images"`) |  |
+| value | Any | The value to set. |  |
+
+**Returns**: The updated data structure (dict or list)
 
 ---
 
