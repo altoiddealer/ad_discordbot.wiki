@@ -62,7 +62,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
 | **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
 | **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
-| **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/_edit#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
+| **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
 | **[return](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
 | **[type](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#type)** | Converts the input data to a specified target type. |
 | **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
