@@ -147,6 +147,8 @@ Prompts the user for input via Discord message interaction.
 
   - `file_format` the file type string (ex: "png")
 
+  - `filename` the filename without extension (string)
+
   - **Tip**: use [extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_values) to capture the `bytes` and `file_format`, to use in a [save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#save) step)
 
   - **Tip**: Passing the bytes into a **`save`** step can be useful for further processing (getting a file path to send to an API, etc).
@@ -159,8 +161,9 @@ Prompts the user for input via Discord message interaction.
             "filename": filename,      # filename without extension (string)
             "content_type": mime_type} # mime type ex: 'image/png' (string)
         },
-    "bytes": <bytes>,     # raw bytes
-    "file_format": "png"  # file format
+    "bytes": <bytes>,        # raw bytes
+    "file_format": "png"     # file format
+    "filename": "my_image"   # filename without extension (string)
 }
 ```
 
