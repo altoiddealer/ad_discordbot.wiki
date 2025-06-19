@@ -18,7 +18,7 @@ This section of the [dict_api_settings.yaml](https://github.com/altoiddealer/ad_
 
 The remainder of this config section can otherwise be largely ignored for known APIs, as the expected handling is executed on the backend.
 
-**ImGen**: Automatic1111 / Forge / ReForge / ComfyUI
+**ImGen**: Automatic1111 / Forge / ReForge / ComfyUI / SwarmUI
 
 **TextGen**: (not applicable yet)
 
