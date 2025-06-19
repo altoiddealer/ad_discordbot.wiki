@@ -483,7 +483,7 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 | max_key | string | (optional) Also uses extract_key. If applicable, should return the maximum value of "progress" | |
 | eta_key | string | (optional) Also uses extract_key. If applicable, discord embed will include the ETA value. | |
 | message | string | (optional) Message for the discord embed | "Generating" |
-| completion_condition | dict | A data structure which must be matched in a response to signify that the progress being tracked is completed | |
+| completion_condition | dict | A data structure which must be matched in a response to signify that the progress being tracked is completed. **If only the presence of a key is important (not it's value), assign value as "*" (string)** | |
 | use_ws | bool | Controls whether the polling method is via http or the Client's Websocket (which must be properly configured in Client config) | False |
 | type_filter | list of strings | (Websocket only) Message types to be analyzed. Types not in the list are ignored. | `["progress", "executed"]` |
 | data_filter | dict | (Websocket only) Required key-values in the **data** field. | `None` |
