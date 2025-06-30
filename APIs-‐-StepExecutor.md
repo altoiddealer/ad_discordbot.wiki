@@ -60,6 +60,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[group](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#prompt_user)** | Prompts the user for input via Discord message interaction. |
+| **[load_data_file](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#load_data_file)** | Loads a data file as a dictionary |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#save)** | Saves input data to a file |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
 | **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
@@ -166,6 +167,22 @@ Prompts the user for input via Discord message interaction.
     "filename": "my_image"   # filename without extension (string)
 }
 ```
+
+---
+
+## `load_data_file`
+
+Loads a .json or .yaml or .yml file as a dictionary.
+
+Can be an absolute path or relative to root bot dir (expected to be relative to `/user/` subdir).
+
+The file must be in an "allowed path" as configured in `config.yaml`.
+
+**Example usage**:
+
+`- load_data_file: payloads/comfy_wan-txt2vid.json`
+
+**Returns** dictionary
 
 ---
 
