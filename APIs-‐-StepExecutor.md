@@ -178,7 +178,7 @@ Sends text or files to Discord interaction channel.
 
 **Valid value types**: string or list of strings
 
-File paths are automatically identified and handled appropriately.
+File paths are automatically identified and handled appropriately, and can be absolute (full path) or relative (must be relative to '/output/' or '/user/')
 
 **Example usage**:
 
@@ -186,7 +186,7 @@ File paths are automatically identified and handled appropriately.
 
 `- send_content: Hello world!`
 
-`- send_content: ['user/images/image1.png', 'user/images/image2.png']`
+`- send_content: ['/images/image1.png', '/images/image2.png']`
 
 ---
 
