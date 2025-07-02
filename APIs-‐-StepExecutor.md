@@ -74,7 +74,8 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#call_api)** | Performs an API call, and returns the result. |
 | **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
-| **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes|
+| **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
+| **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
 
 ---
 
@@ -533,6 +534,31 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 ```
 
 </details>
+
+---
+
+## Client-Specific Steps
+
+Reduces tediousness and complexity for expected interactions.
+
+### `call_comfy`
+
+Posts prompt to a ComfyUI API client > tracks progress > saves outputs > returns output filepath(s).
+
+To send results to Discord:
+- This step can be the last step in a "run_workflow" Tag (the results will be sent at the end of the Task).
+- Or, follow it up with a **`send_content`** step.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| input_data | dict | The payload to send to ComfyUI. If omitted, the last step result is used. | \<last step result\> |
+| message | string | (optional) The message to print in the progress tracking embed | "Generating" |
+| outputs | list | (optional) List of key names to return output from, such as 'gifs' (same key for videos), etc | ['images'] |
+| output_node_ids | list | (optional) List of integers, the node IDs to return outputs from | (all nodes with outputs) |
+| completed_node_id | integer | (optional) If provided, will stop and return output as soon as this node has results | None |
+| file_path | string | (optional) path relative to '/outputs' | '' |
+
+**Returns**: list of filenames
 
 ---
 
