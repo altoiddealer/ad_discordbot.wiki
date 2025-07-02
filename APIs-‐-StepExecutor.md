@@ -60,6 +60,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[group](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#prompt_user)** | Prompts the user for input via Discord message interaction. |
+| **[send_content](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#send_content)** | Sends text or files to the Discord interaction channel. |
 | **[load_data_file](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#load_data_file)** | Loads a data file as a dictionary |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#save)** | Saves input data to a file |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
@@ -168,6 +169,24 @@ Prompts the user for input via Discord message interaction.
     "filename": "my_image"   # filename without extension (string)
 }
 ```
+
+---
+
+## `send_content`
+
+Sends text or files to Discord interaction channel.
+
+**Valid value types**: string or list of strings
+
+File paths are automatically identified and handled appropriately.
+
+**Example usage**:
+
+`- send_content: '{result}'` (the value would be resolved from the last step)
+
+`- send_content: Hello world!`
+
+`- send_content: ['user/images/image1.png', 'user/images/image2.png']`
 
 ---
 
