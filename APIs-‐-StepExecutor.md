@@ -59,6 +59,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 |--------|---------|
 | **[group](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
+| **[run_workflow](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#run_workflow)** | Runs a predefined workflow (a sub-StepExecutor) |
 | **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#prompt_user)** | Prompts the user for input via Discord message interaction. |
 | **[send_content](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#send_content)** | Sends text or files to the Discord interaction channel. |
 | **[load_data_file](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-StepExecutor/#load_data_file)** | Loads a data file as a dictionary |
@@ -125,6 +126,20 @@ Runs a sub-**StepExecutor** for each item in a list or each key-value pair in a 
 ```
 
 </details>
+
+---
+
+### `run_workflow`
+
+Runs a predefined workflow (a sub-StepExecutor), returning the last step result of that workflow.
+
+| Parameter  | Value Type  | Description | Default  |
+|--------|---------|---------|---------|
+| name | string | The name of the workflow to run | |
+| input_data | dict | (optional) If not provided, the last step result is passed in. Use `null` to run without any input. | \<last step result\> |
+| context | dict | (optional) Pass context into the workflow. `"{context}"` string would resolve to the full context dict of the current steps execution. | `None` |
+
+**Returns** last step result from the workflow
 
 ---
 
