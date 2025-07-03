@@ -112,7 +112,7 @@ Placeholder | Description | Source
 | payload_type | string | Valid types: `json` / `form` / `multipart` / `query` / `any`. If not specified, bot will try to infer the correct type | "any" |
 | payload_base | string / dict | The base payload that may be updated by the bot before submitting to API. Read about the bot's [Payload Injection method](./APIs---Payload-Injection).  Value can be: (1.) Filename for a .json / .yaml / .yml in `/user/payloads/` (2.) A dictionary value (3.) The name of another Endpoint with a "GET" method | None |
 | stream | bool | Whether response is streaming. **Not yet implemented** | False |
-| response_handling | list | A list of processing steps executed on every response from the endpoint, using [StepExecutor](./StepExecutor). Can be extended via [Workflows](./APIs---Workflows). | [] |
+| response_handling | list | A list of processing steps executed on every response from the endpoint, using [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor). Can be extended via [Workflows](./APIs---Workflows). | [] |
 
 ---
 
