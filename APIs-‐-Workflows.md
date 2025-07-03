@@ -1,6 +1,6 @@
 Workflows are for executing custom logic beyond default Endpoint behaviors (ei: add additional post-processing from a 'post_txt2img' endpoint call).
 
-Works similarly to `response_handling`, using [StepExecutor](./APIs---StepExecutor)
+Works similarly to `response_handling`, using [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor)
 
 Workflows are not applicable for "Main functions".
 
