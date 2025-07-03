@@ -12,12 +12,16 @@ Workflows are not applicable for "Main functions".
 
 The primary usage is via the [Tags](./Tags) system, via the `run_workflow` tag.
 
+Any string values can contain formatting syntax (for Bot Variables, or key values in current Context dict), ex: `"{prompt}"` will be replaced with the actual user's text.
+
 **Arguments**:
 
-Parameter | Description
--- | --
- name | The name of the workflow
-queue_to | Optional: The name of the task queue the bot should process this in. Valid options: `message_queue`, `history_queue`, `gen_queue`, `normal_queue`
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| name | string | The name of the workflow | |
+| queue_to | string | (optional) The name of the task queue the bot should process this in. Valid options: `history_queue`, `gen_queue`, `normal_queue` |  `gen_queue` |
+| input_data | Any | (optional) The initial data to start with | `{}` |
+| context | dict | (optional) The initial context to start with | `{}` |
 
 
 **Screenshot from `dict_tags.yaml`**
