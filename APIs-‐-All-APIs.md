@@ -104,7 +104,7 @@ Placeholder | Description | Source
 | name | string | The name to be linked to bot functions / tags / workflow steps | Required |
 | path | string | Completes the url from the client url to the endpoint route. Can include one or more `{}` which can have dynamic values formatted into it via the **path_vars** parameter (ex: `path: "/history/{}"`| |
 | method | string | GET / POST / PUT  **Tip**: If value is `null` (None), calling the Endpoint will simply "return" the payload.  Useful for creating your own API responses locally and feeding preconfigured information into `response_handling` | "GET" |
-| headers | dict | Will override `default_headers` if set in Client | {Content-Type: application/json} |
+| headers | dict | Value will merge with any Client `default_headers` (if defined), with `headers` having higher priority | {Content-Type: application/json} |
 | timeout | int | Will override `default_timeout` if set in Client | 60 |
 | retry | int | Number of times to retry on failure | 0 |
 | concurrency_limit | int | Limits the number of simultaneous requests being executed by an Endpoint | None |
