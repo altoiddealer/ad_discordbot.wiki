@@ -235,10 +235,10 @@ Saves input data to a file
 **Returns** dictionary
 
 ```
-{"path": str(full_path),
-"format": file_format,
-"name": file_name,
-"data": the_original_input_data}
+{"file_path": <(string) full file path including extension>,
+"file_format": <(string) file format without leading period>,
+"file_name": <(string) filename without extension>,
+"file_data": <the original or decoded data as applicable}
 ```
 
 ---
