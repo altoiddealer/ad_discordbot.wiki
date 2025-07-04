@@ -18,7 +18,7 @@ Create a list of APIs by duplicating / editing the examples, and referring to in
 | name | string | The name to be linked to bot functions / tags / workflow steps | Required |
 | enabled | bool | Whether the API should initialize enabled. Can be toggled during runtime via `/toggle_api` | True |
 | url | string | The base URL path. Endpoints will complete the routing path | Required |
-| default_headers | dict | Set the default headers for all endpoints. Can be overridden by Endpoints | {Content-Type: application/json} |
+| default_headers | dict | Default headers used for all of the client's endpoints. Endpoint `headers` will merge having higher priority | {Content-Type: application/json} |
 | default_timeout | int | Set the default timeout for all endpoints. Can be overridden by Endpoints | 60 |
 | auth | dict | Expected format: `{username: myuser, password: mypass}`. Uses aiohttp.BasicAuth() | None |
 | websocket | dict | Configuration for a websocket connection. **More details below**. | None |
