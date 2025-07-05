@@ -76,6 +76,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_api)** | Performs an API call, and returns the result. |
 | **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
+| **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
 | **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
 
@@ -568,6 +569,29 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 ```
 
 </details>
+
+---
+
+### `upload_files`
+
+Handles multipart form payloads for uploading to a specified endpoint.
+
+The `input_data` param can be any of the following:
+- full filepath string, or a list of full filepath strings
+- bytes (must include a `file_name` value)
+- dict containing `file_path`, or bytes (as `bytes` or `file_data`) **and** `file_name`
+- list of dicts (see above)
+
+**Accepts same parameters as `call_api` with a few additions**
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| | | **All of the parameters for `call_api` are applicable here, additionally:** | |
+| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | \<last step result\> |
+| file_name | string | Required if `input_data` is bytes or list of bytes | 'file.bin' |
+| file_key | string | The key name that the endpoint expects the file to be nested in. (`'<key>': '<the file dict>'`). | 'file' |
+
+**Returns**: The response body (one file upload) or a list of response bodies (multiple files uploaded)
 
 ---
 
