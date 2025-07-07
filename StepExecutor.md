@@ -64,6 +64,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[send_content](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#send_content)** | Sends text or files to the Discord interaction channel. |
 | **[load_data_file](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#load_data_file)** | Loads a data file as a dictionary |
 | **[save](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#save)** | Saves input data to a file |
+| **[offload](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#offload)** | Releases the current Task from it's queue, freeing up a slot for another Task. |
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
 | **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
 | **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
@@ -141,6 +142,18 @@ Runs a predefined workflow (a sub-StepExecutor), returning the last step result 
 | context | dict | (optional) Pass context into the workflow. `"{context}"` string would resolve to the full context dict of the current steps execution. | `None` |
 
 **Returns** last step result from the workflow
+
+---
+
+## `offload`
+
+Releases the executing "Task" from the internal task manager's queue - freeing up a slot for another Task.
+
+This is useful when there are only low-compute, time-consuming steps remaining (uploading files, etc).
+
+**Example usage**:
+
+`- offload: true`
 
 ---
 
