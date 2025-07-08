@@ -1,0 +1,83 @@
+## Simple Config, Powerful Commands!
+
+The Custom Commands allows you to create your own slash commands via a simple config file, without having to write complex code.
+
+- Designed with the [APIs System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs) in mind
+
+- Discord input types (string, int, float, attachment, required, description, etc.)
+
+- User input for each Option can be pre-processed via [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor)
+
+- After all input is gathered, a main task can be executed via [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor)
+
+- `"{variable_syntax}"` automatically resolves into settings fields and payload fields - see [Payload Injection System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection)
+
+<img width="1336" alt="Screenshot 2025-07-07 202824" src="https://github.com/user-attachments/assets/0430d258-5f80-4fcd-9b7a-3d79867c65a8" />
+
+---
+
+## How it Works
+
+1. On startup the config file is read and command definitions are parsed
+
+2. It generates Python functions with correct signatures using `inspect` and dynamically creates `discord.app_commands`.
+
+3. When a user invokes a custom command, their input is optionally pre-processed via steps (e.g. saving files, parsing text).
+
+4. Finally, the main steps block is run to perform the core function of the command (e.g. running a generation pipeline, sending a file, etc.)
+
+---
+
+## Context Injection
+
+Each option defined in a custom command becomes a key in a **context dictionary**, where its value is the user-provided input (after any optional preprocessing via **`steps`**). This context is automatically passed to the main **`steps`** block as **`context`**.
+
+For example, if your options are:
+
+```
+- name: prompt
+  type: string
+  ...
+- name: ref_image
+  type: attachment
+  ...
+```
+... then inside your main steps, you can access them such as:
+
+`input_data: "{prompt}"` → resolves to the user's entered prompt
+
+`file: "{ref_image}"` → resolves to the saved filename or processed result of the attachment
+
+**These context key values will also automatically resolve into payloads which utilize the [Payload Injection System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection)**
+
+---
+
+## Configuration
+
+<img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
+
+### Top-Level Command Fields
+
+The top-level fields for your **`commands:`** list:
+
+Field | Type | Required | Description
+-- | -- | -- | --
+command_name | string | ✅ Yes | The name of the slash command (without the leading /)
+description | string | ❌ No | A brief description shown in Discord’s UI
+options | list | ❌ No | A list of input options (parameters) the user will fill out
+steps | list | ❌ No | Main execution steps to run after all inputs are collected
+queue_to | string | ❌ No | Queue name to send the task to (gen_queue, normal_queue, etc.)
+
+### Options – Input Parameters
+
+Each custom command can define input options, defined inside the **`options:`** list.
+
+Field | Type | Required | Description
+-- | -- | -- | --
+name | string | ✅ Yes | Parameter name. This will also serve as the "key" for the key value pair which will be retained into "context" dict.
+description | string | ❌ No | Description shown to the user in Discord
+type | string | ✅ Yes | Discord input type (**Valid:** `string`, `int`, `float`, `bool`, `attachment`) Also valid but may not have practical use (yet): `user`, `channel`, `role`
+required | bool | ❌ No | Whether the user must provide this input
+choices | list | ❌ No | Optional list of fixed choices (Can be a simple list of values, or a list of `{"name": value}` pairs)
+steps | list | ❌ No | Optional preprocessing steps to perform on the user's input before main steps execution
+
