@@ -245,6 +245,7 @@ Saves input data to a file
 | file_name | string | (optional) File name to save as (without extension) | |
 | file_path | string | (optional) Should be a path relative to `/output`. Can be a full path (path must be configured as "allowed" in **`config.yaml`**) | |
 | use_timestamp | bool | Whether to add a timestamp to the filename | True |
+| overwrite | bool | Whether to overwrite an existing file | False |
 
 **Returns** dictionary
 
