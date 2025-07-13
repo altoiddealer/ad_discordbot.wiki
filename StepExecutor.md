@@ -79,6 +79,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
 | **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
+| **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
 | **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
 
 ---
@@ -631,6 +632,19 @@ To send results to Discord:
 | file_path | string | (optional) path relative to '/outputs' | '' |
 
 **Returns**: list of filenames
+
+---
+
+### `free_comfy_memory`
+
+Use this to unload models and/or "free memory".
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| unload_models | bool | signals ComfyUI to unload all models | True |
+| free_memory | bool | Unsure exactly what gets freed up, otherwise self explanatory | True |
+
+**Returns**: last step result
 
 ---
 
