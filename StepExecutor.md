@@ -624,6 +624,7 @@ To send results to Discord:
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
+| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
 | input_data | dict | The payload to send to ComfyUI. If omitted, the last step result is used. | \<last step result\> |
 | message | string | (optional) The message to print in the progress tracking embed | "Generating" |
 | outputs | list | (optional) List of key names to return output from, such as 'gifs' (same key for videos), etc | ['images'] |
@@ -641,6 +642,7 @@ Use this to unload models and/or "free memory".
 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
+| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
 | unload_models | bool | signals ComfyUI to unload all models | True |
 | free_memory | bool | Unsure exactly what gets freed up, otherwise self explanatory | True |
 
