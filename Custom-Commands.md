@@ -30,7 +30,11 @@ The Custom Commands allows you to create your own slash commands via a simple co
 
 ## Context Injection
 
-Each option defined in a custom command becomes a key in a **context dictionary**, where its value is the user-provided input (after any optional preprocessing via **`steps`**). This context is automatically passed to the main **`steps`** block as **`context`**.
+Each option defined in a custom command becomes a key in a **context dictionary**, where its value is the user-provided input (after any optional preprocessing via **`steps`**).
+
+- Each Option being pre-processed has access to the **context dictionary** (the value of Option 1 can be accessed in later Options pre-processing)
+
+- The **context dictionary** is automatically passed to the main **`steps`** block as **`context`**.
 
 For example, if your options are:
 
