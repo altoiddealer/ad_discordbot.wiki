@@ -1,5 +1,7 @@
 * [Installation](./installation)
 
+* [Getting Started](./getting-started)
+
 * [Troubleshooting](./troubleshooting)
 
 |# Features:||
