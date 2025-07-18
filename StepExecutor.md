@@ -631,6 +631,8 @@ To send results to Discord:
 | output_node_ids | list | (optional) List of integers, the node IDs to return outputs from | (all nodes with outputs) |
 | completed_node_id | integer | (optional) If provided, will stop and return output as soon as this node has results | None |
 | file_path | string | (optional) path relative to '/outputs' | '' |
+| unload_models | string | (optional) Unloads all models, before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
+| free_memory | string | (optional) Frees up memory(?) before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
 
 **Returns**: list of filenames
 
