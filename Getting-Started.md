@@ -38,9 +38,9 @@ In the **`/examples`** directory are a number of helpful examples.
   - **Imgmodel_Selector** - an example to demonstrate the usage of the **`flow` Tag** ("flow" creates a multi-pass event, such as prompting the LLM with one character, then using the result in the next pass)
 - **Comfy Workflows**
 
-  Some example files that can be loaded/executed via **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** as well as **[API Calls and Workflows](https://github.com/altoiddealer/ad_discordbot/wiki/APIs#using-tags-for-api-calls-and-workflows)**
+  Some example payloads if using **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** which can be loaded/executed via **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** as well as **[API Calls and Workflows](https://github.com/altoiddealer/ad_discordbot/wiki/APIs#using-tags-for-api-calls-and-workflows)**. I suggest organizing these separately from "payloads".
 - **Payloads**
-  - You will need to add payloads to your **`/user/payloads/`**
+  - You will need to add payloads to your **`/user/payloads/`** for use with **[APIs](https://github.com/altoiddealer/ad_discordbot/wiki/APIs)**.
   - These are intended to be used in your **[API Endpoint configurations](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters)** - **You may want to tweak some values but, otherwise, most of this is drop-in ready!**
 - **Wildcards**
 
