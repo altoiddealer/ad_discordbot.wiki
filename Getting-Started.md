@@ -213,4 +213,4 @@ There is additional convenience and features for **"Known"** ImgGen APIs: **[Com
   - Your Imggen API is named in the **`main_bot_functions`** section
   - Your Imggen API(s) are "enabled"
   - The **`payload_base`** (the payload file) is correctly linked in the `**txt2img / img2img**` endpoints.
-4. If you are NOT using one of the "Known APIs", you'll need to **[Carefully follow the instructions from this section down](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions#for-unknown-apis)**
+4. If you are **NOT** using one of the "Known APIs", you'll need to **[Carefully follow the instructions from this section down](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions#for-unknown-apis)**
