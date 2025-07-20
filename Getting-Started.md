@@ -37,13 +37,16 @@ In the **`/examples`** directory are a number of helpful examples.
   - **Prompt_Enhancer_15** / **..XL** - Examples of "swap characters" that can be triggered via **[Tags](https://github.com/altoiddealer/ad_discordbot/wiki/tags#text-generation-tags)** for image prompt enhancement.
   - **Imgmodel_Selector** - an example to demonstrate the usage of the **`flow` Tag** ("flow" creates a multi-pass event, such as prompting the LLM with one character, then using the result in the next pass)
 - **Comfy Workflows**
+
   Some example files that can be loaded/executed via **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** as well as **[API Calls and Workflows](https://github.com/altoiddealer/ad_discordbot/wiki/APIs#using-tags-for-api-calls-and-workflows)**
 - **Payloads**
   - You will need to add payloads to your **`/user/payloads/`**
   - These are intended to be used in your **[API Endpoint configurations](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters)** - **You may want to tweak some values but, otherwise, most of this is drop-in ready!**
 - **Wildcards**
+
   You can add **`.txt`** files to your **`user/wildcards/`** dir to be used with the **[Dynamic Prompting](https://github.com/altoiddealer/ad_discordbot/wiki/dynamic-prompting)** feature
 - **Images**
+
   Just some examples of the sort of additional content you can add to your user directory, as input for various bot features.
 
 ---
