@@ -191,7 +191,7 @@ Take some time to explore Permissions in your server that are associated with th
 
   - Startup with a specific model (do not need to include model param flags if you saved model params via the WebUI as described above)
 
-  - Launching TGWUI extensions
+  - Launching TGWUI extensions (most should be compatible, but not all!)
 
 - The bot acknowledges all TGWUI user data (characters, presets, grammar, instruction templates, etc).
 
