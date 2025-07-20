@@ -175,3 +175,24 @@ Take some time to explore Permissions in your server that are associated with th
 ## Text Generation WebUI
 
 **Applicable if you installed the bot with TGWUI Integration**
+
+- Model-specific settings are handled in same fashion as in the Web UI (are read from `/text-generation-webui/user_data/models/config-user.yaml`).
+
+  It's recommended to load each model with your desired settings (in the Web UI) and click "Save Settings".
+
+  <details>
+    <summary>Screenshot</summary
+
+  ![tgwui-models](https://github.com/user-attachments/assets/05b9d1d7-aa1e-4b5d-9f78-32e0ef74d952)
+
+  </details>
+
+- **Any TGWUI command line flags can be used in the bot's [CMD_FLAGS.txt](https://github.com/altoiddealer/ad_discordbot/blob/main/CMD_FLAGS.txt)**
+
+  - Startup with a specific model (do not need to include model param flags if you saved model params via the WebUI as described above)
+
+  - Launching TGWUI extensions
+
+- The bot acknowledges all TGWUI user data (characters, presets, grammar, instruction templates, etc).
+
+- The bot has it's own internal history management system. By default, the bot will export chat histories to the TGWUI `/user_data/logs`. This can be disabled in **[config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml#L69)**
