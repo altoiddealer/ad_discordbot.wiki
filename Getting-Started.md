@@ -12,7 +12,7 @@ Great! You installed the bot... now what?
 
 ## Characters
 
-Applicable even if you are not using Text Generation WebUI!
+Applicable even if you are not using Text Generation WebUI!  These go in **`/user/characters/`** (and/or TGWUI's **`/user_data/characters/`**)
 
 Change characters via **`/character`** command.
 
@@ -152,6 +152,13 @@ If new main settings are added to `config.yaml`, you will see a message on scrip
 
 YAML uses indentation (spaces) to show what belongs to what. Think of it like outlining ideas. Items that are "inside" something else are indented under it.  Try out the **[hotkeys in VS Code](https://github.com/altoiddealer/ad_discordbot/wiki/Getting-Started/_edit#nifty-shortcuts-in-vs-code)**, making this a breeze!
 
+---
+
+### Settings Hierarchy
+
+- **[dict_base_settings.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/dict_base_settings.yaml)** mirror the bot's internal defaults - customize these for your base-level settings.
+
+- Character-specific settings (in character files), **[ImgModel Settings](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/dict_imgmodels.yaml)**, and any overrides from **[Tags](https://github.com/altoiddealer/ad_discordbot/wiki/tags)** will have higher priority.
 
 ---
 
