@@ -4,9 +4,47 @@ Great! You installed the bot... now what?
 
 ## First Run
 
-- You will be prompted to enter your "Bot Token" - you must enter this! This is mentioned in Installation.
+- You will be prompted to enter your "Bot Token" - you must enter this! This is mentioned in [Installation](https://github.com/altoiddealer/ad_discordbot/wiki/Installation).
 - All Settings files will automatically be copied into the `/user/settings/` directory on first run.  You are welcome to manually copy those settings files if you want to get a head start on customization.
-- You should get an outdated greeting message with a fraction of the bot's actual features!
+- You may see an outdated greeting message listing a few of the bot's features!
+
+---
+
+## Characters
+
+Applicable even if you are not using Text Generation WebUI!
+
+Change characters via **`/character`** command.
+
+Character files give "character-specific" control for the following:
+- Affect the bot's name and avatar
+- Can include  **[Tags definitions](https://github.com/altoiddealer/ad_discordbot/wiki/tags)**
+- Can override settings for **[Behaviors](https://github.com/altoiddealer/ad_discordbot/wiki/behaviors)**
+- Can override settings for Text Generation WebUI parameters, and even TGWUI Extensions!
+- Can toggle the visibility of the character in **`/character`** menu command (ei: the character can be just a "swap character" - see **[Tags](https://github.com/altoiddealer/ad_discordbot/wiki/tags#text-generation-tags)**
+- Can make the bot join voice channels on startup (can also be done manually via **right-click bot name in Discord**: **`Apps -> Bot Join VC`**)
+
+---
+
+## Example Characters, Payloads, etc
+
+In the **`/examples`** directory are a number of helpful examples.
+
+**You should consider copying most/all of these to your user directory**
+
+- **Characters**
+  - **M1nty** - Includes example usage for all character-specific features
+  - **Prompt_Enhancer_15** / **..XL** - Examples of "swap characters" that can be triggered via **[Tags](https://github.com/altoiddealer/ad_discordbot/wiki/tags#text-generation-tags)** for image prompt enhancement.
+  - **Imgmodel_Selector** - an example to demonstrate the usage of the **`flow` Tag** ("flow" creates a multi-pass event, such as prompting the LLM with one character, then using the result in the next pass)
+- **Comfy Workflows**
+  Some example files that can be loaded/executed via **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** as well as **[API Calls and Workflows](https://github.com/altoiddealer/ad_discordbot/wiki/APIs#using-tags-for-api-calls-and-workflows)**
+- **Payloads**
+  - You will need to add payloads to your **`/user/payloads/`**
+  - These are intended to be used in your **[API Endpoint configurations](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters)** - **You may want to tweak some values but, otherwise, most of this is drop-in ready!**
+- **Wildcards**
+  You can add **`.txt`** files to your **`user/wildcards/`** dir to be used with the **[Dynamic Prompting](https://github.com/altoiddealer/ad_discordbot/wiki/dynamic-prompting)** feature
+- **Images**
+  Just some examples of the sort of additional content you can add to your user directory, as input for various bot features.
 
 ---
 
@@ -16,7 +54,101 @@ Great! You installed the bot... now what?
 
 You do not have to worry about Updates ruining/discarding your settings - the `/user/` directory is ignored by git.
 
-If new main settings are added to `config.yaml`, you will see a message on script init to alert you of the missing settings, which you can then migrate from `/settings_templates`
+If new main settings are added to `config.yaml`, you will see a message on script init to alert you of the missing settings, which you can then migrate from `/settings_templates` whenever you get tired of seeing the cmd warning.
+
+---
+
+### Nifty Shortcuts in VS Code
+
+- **Adjust indentation levels for multiple lines**:
+
+  - Select the lines
+  - Press **`Ctrl + [`** (decrease) or **`Ctrl + ]`** (increase)
+
+- **Toggle `# comments` for multiple lines**:
+
+  A quick and easy way to disable/enable data!
+
+  - Select the lines
+  - Press **`Ctrl + /`**
+
+---
+
+### Value Types in Settings (YAML)
+
+**Ensure you understand these basic value types**:
+- **strings** (text)
+- **integers/floats** (numbers)
+- **lists** (collection of values)
+- **dictionaries** (collection of key-value pairs)
+
+**Expand the window below for a quick rundown!**
+
+<details>
+  <summary>Explanation of Each Value Type</summary>
+
+- **String:**
+
+  A piece of text. Write it as-is, or put it in quotes if it has special characters or spaces.
+
+  Example:
+
+  `name: Alice`
+
+  ---
+
+- **Integer / Float:**
+
+  A number. Integers have no decimals, floats do.
+
+  Example:
+
+  ```
+  age: 30      # integer  
+  weight: 65.5 # float
+  ```
+
+  ---
+
+- **List:**
+
+  A collection of values. Lists can be written in two ways:
+
+  - Hyphen style (block format) – each value starts with a **`-`**
+
+    ```
+    fruits:
+      - apple
+      - banana
+      - orange
+    ```
+
+  - Brackets (inline format) – all items in one line
+
+    `fruits: [apple, banana, orange]`
+
+  ---
+
+- **Dictionary**:
+
+  A collection of key-value pairs (think of a mini list of labels and their values).
+
+  Example:
+
+  ```
+  person:
+    name: Bob
+    age: 40
+  ```
+
+</details>
+
+---
+
+### Indentation Matters
+
+YAML uses indentation (spaces) to show what belongs to what. Think of it like outlining ideas. Items that are "inside" something else are indented under it.  Try out the **[hotkeys in VS Code](https://github.com/altoiddealer/ad_discordbot/wiki/Getting-Started/_edit#nifty-shortcuts-in-vs-code)**, making this a breeze!
+
 
 ---
 
