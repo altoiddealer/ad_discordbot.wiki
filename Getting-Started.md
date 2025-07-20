@@ -196,3 +196,21 @@ Take some time to explore Permissions in your server that are associated with th
 - The bot acknowledges all TGWUI user data (characters, presets, grammar, instruction templates, etc).
 
 - The bot has it's own internal history management system. By default, the bot will export chat histories to the TGWUI `/user_data/logs`. This can be disabled in **[config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml#L69)**
+
+- You can change LLM models (or unload!) at any time via **`/llmmodel`** command.
+
+---
+
+## Image Generation
+
+This bot is designed to use virtually **any** API-enabled image generation software.
+
+There is additional convenience and features for **"Known"** ImgGen APIs: **[ComfyUI](https://github.com/comfyanonymous/ComfyUI), [SD Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge), [SD ReForge](https://github.com/Panchovix/stable-diffusion-webui-reForge), [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI), and [Automatic1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui/)**
+
+1. Enable **`imggen`** in **[config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml#L90-L91)**
+2. Ensure that you have **payloads** for **txt2img / img2img** in your **`/user/payloads`** directory - [recommended to just copy them from Examples as described here](https://github.com/altoiddealer/ad_discordbot/wiki/getting-started#example-characters-payloads-etc).
+3. In your **`api_settings.yaml`** config file, **ensure that**:
+  - Your Imggen API is named in the **`main_bot_functions`** section
+  - Your Imggen API(s) are "enabled"
+  - The **`payload_base`** (the payload file) is correctly linked in the `**txt2img / img2img**` endpoints.
+4. If you are NOT using one of the "Known APIs", you'll need to **[Carefully follow the instructions from this section down](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions#for-unknown-apis)**
