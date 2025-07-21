@@ -214,3 +214,39 @@ There is additional convenience and features for **"Known"** ImgGen APIs: **[Com
   - Your Imggen API(s) are "enabled"
   - The **`payload_base`** (the payload file) is correctly linked in the `**txt2img / img2img**` endpoints.
 4. If you are **NOT** using one of the "Known APIs", you'll need to **[Carefully follow the instructions from this section down](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions#for-unknown-apis)**
+
+---
+
+### LoRA Syntax Among Imggen APIs
+
+The bot has sophisticated methods in place to correctly apply LoRAs for **ALL** known APIs (mentioned above) when used in prompts / injected via Tags system.
+
+**Expected format**: `<lora:Name-Of-The-Lora:1.0>`
+
+**YOU DO NOT NEED TO INCLUDE SUBDIRECTORY IN THE LORA NAME**
+
+(Example: YOU **DO NOT** NEED `SDXL` HERE: `<lora:SDXL/My-XL-Lora:1.0>`)
+
+---
+
+### Sampler Names / Schedulers
+
+The bot has sophisticated methods in place to correct **MOST** invalid sampler names / schedulers - if you are switching between APIs.
+
+---
+
+### A111 / Forge / ReForge
+
+These APIs have the best build-in support for ControlNet, ReActor (face swapping), as well as some other extension support.
+
+---
+
+### ComfyUI
+
+The bot uses a sophisticated [Payload Injection System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection) for complicated payloads such as the ones used by ComfyUI.
+
+**To make management even easier**, there are [Utility scripts](https://github.com/altoiddealer/ad_discordbot/tree/main/utils/inject_bot_vars_to_payload) 
+- **`inject_placeholders.bat`** - Adds a default "overrides" to your workflow, and attempts to plug in **`"{{variable_syntax}}"`** wherever keys are matched (you will likely still have to go in and link a few values manually)
+- **`resolve_placeholders.bat`** - Use this to essentially revert the changes of the utility above (injects the override values, then deletes the overrides dictionary)
+
+The **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** feature was designed with ComfyUI in mind! This is an amazing way to execute any workflows - quickly and easily create as many as you wish! Very flexible and powerful!!
