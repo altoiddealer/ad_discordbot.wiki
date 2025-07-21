@@ -250,3 +250,11 @@ The bot uses a sophisticated [Payload Injection System](https://github.com/altoi
 - **`resolve_placeholders.bat`** - Use this to essentially revert the changes of the utility above (injects the override values, then deletes the overrides dictionary)
 
 The **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)** feature was designed with ComfyUI in mind! This is an amazing way to execute any workflows - quickly and easily create as many as you wish! Very flexible and powerful!!
+
+---
+
+### SwarmUI
+
+I'm not personally very experienced with using SwamUI, but I went through great lengths to ensure compatibility.
+
+SwarmUI users will be pleased to see how everything works!
