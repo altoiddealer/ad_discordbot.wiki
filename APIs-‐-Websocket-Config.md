@@ -52,7 +52,7 @@ query_params:
   debug: "1"
 ```
 
-**Supported Dynamic Placeholders**:
+### Supported Dynamic Placeholders:
 
 Placeholder | Description | Source
 -- | -- | --
