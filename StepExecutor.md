@@ -1,14 +1,15 @@
 # Introduction
 
-**StepExecutor** is the processing system used by both **API Endpoint `response_handling`** and **Workflows**
+**StepExecutor** is the processing system used by **[API Endpoint Response Handling](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs#endpoint-parameters)**, **[Workflows](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Workflows)**, and **[Custom Commands](https://github.com/altoiddealer/ad_discordbot/wiki/custom-commands)**
 
 - Streamlines many complicated functions via simple "Step" configurations:
-   - Processes each defined "Step" sequentially
+   - Processes each defined "Step" sequentially.
+   - The result of the previous step will be input for the next step
    - Can execute a "for-each" loop of steps from a list of data
    - Can even run a step "groups" in parallel
 - Uses a sophisticated context management system
   - Step results / extracted values can be stored via `save_as`
-  - Context values, Bot Variables, even Websocket variables can be used anywhere in the system **which will automatically resolve to their actual values**
+  - [Context values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor#save_as-string), [Bot Variables](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection#how-the-system-works), even [Websocket variables](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Websocket-Config#supported-dynamic-placeholders) can be used anywhere in the system **which will automatically resolve to their actual values**
 
 ---
 
