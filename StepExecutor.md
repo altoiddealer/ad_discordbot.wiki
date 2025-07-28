@@ -72,6 +72,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[set_context](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_context)** | Sets arbitrary key values into the Context dict |
 | **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
 | **[return](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
+| **[format](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#format)** | Creates a string or python object depending on usage.  Accepts `{placeholder syntax}` to resolve values into the string. |
 | **[type](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#type)** | Converts the input data to a specified target type. |
 | **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
 | **[map](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#map)** | Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value |
@@ -392,6 +393,36 @@ Helpful for passing a specific variable from saved Context as input to the next 
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
 | return | string | The name of a context variable (not expressed in dot/bracket notation |  |
+
+---
+
+### `format`
+
+Creates a string or python object depending on usage.  Accepts `{placeholder syntax}` to resolve values into the string (it will "stringify" many python values).  It will subsequently **try** to resolve the string into an object **if it is loosely formatted like a python object** (dict / list / etc).  **Does not work with non-JSON serializable objects (bytes, etc) - objects which cannot be converted to strings**
+
+**Example 1**:
+
+```
+self.context = {..., 'my_saved_name': "Robby", ...}
+
+- format: "{name: {my_saved_name}, location: 'Baltimore'}"
+```
+
+Result is python dictionary `{'name': "Robby", 'location': "Baltimore"}`
+
+**Example 2**:
+
+`format: "[{my_saved_name}, {another_saved_value}]"`
+
+Result is a python list
+
+**Example 3**:
+
+`format: "{my_saved_name} is a great friend"`
+
+Result is the string `"Robby is a great friend"`
+
+**Returns**: The result of this step.
 
 ---
 
