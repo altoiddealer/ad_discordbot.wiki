@@ -69,6 +69,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
 | **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
 | **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
+| **[set_context](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_context)** | Sets arbitrary key values into the Context dict |
 | **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
 | **[return](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
 | **[type](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#type)** | Converts the input data to a specified target type. |
@@ -342,6 +343,32 @@ The value for 'image' (Saved to context in the 'image_data' dict) can then be re
 image: "{image_data.image}"
 
 ```
+
+---
+
+### `set_context`
+
+Sets arbitrary key values into the Context dict. This is intended to set values you don't "extract" from another object, etc.
+
+You can set any number of key values in the same step.
+
+**Example usage**:
+
+```
+- set_context:
+    lora_weight: 1.0
+    another_key: "Another value!"
+
+context will now include:
+
+self.context = {
+  'lora_weight': 1.0,
+  'another_key': "Another value!"
+}
+
+```
+
+**Returns**: The last step result
 
 ---
 
