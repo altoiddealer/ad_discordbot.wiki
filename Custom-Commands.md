@@ -83,5 +83,6 @@ description | string | ❌ No | Description shown to the user in Discord
 type | string | ✅ Yes | Discord input type (**Valid:** `string`, `int`, `float`, `bool`, `attachment`) Also valid but may not have practical use (yet): `user`, `channel`, `role`
 required | bool | ❌ No | Whether the user must provide this input
 choices | list/dict | ❌ No | Optional list of fixed choices (Can be a simple list of values, or a dictionary where key's serve as display names, or a list of `{"name": value}` pairs)
+default | Any | ❌ No | Optional default value for options where `required: false` and user does not provide input.)
 steps | list | ❌ No | Optional preprocessing steps to perform on the user's input before main steps execution (See [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/stepexecutor)
 
