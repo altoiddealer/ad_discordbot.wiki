@@ -732,9 +732,18 @@ To send results to Discord:
 | input_data | dict | The payload to send. If omitted, the last step result is used. | \<last step result\> |
 | message | string | (optional) The message to print in the progress tracking embed | "Generating" |
 | file_path | string | (optional) If provided, will save the output to disk. Path relative to '/outputs' | '' |
-| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values from this dict key | 'file_path' |
 
-**Returns**: list of file paths (by default). Can return list of complete file dictionaries, or lists of other data based on the "returns" param.
+**Returns**: list of file dictionaries which can be passed directly to save_file, or send_content, or returned to caller and bot will send to channel automatically.
+
+<details>
+<summary>File dict contents</summary>
+
+- file_obj (IO[bytes]): The file-like object (e.g., BytesIO or open file).
+- filename (str): The name of the file (e.g., "image.png")
+- mime_type (str): The MIME type of the file (e.g., "image/png")
+- file_size (int): The size of the file in bytes.
+
+</details>
 
 ---
 
@@ -757,9 +766,19 @@ To send results to Discord:
 | file_path | string | (optional) path relative to '/outputs' | '' |
 | unload_models | string | (optional) Unloads all models, before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
 | free_memory | string | (optional) Frees up memory(?) before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
-| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values from this dict key | 'file_path' |
+| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values for the specified dict key | 'file_path' |
 
-**Returns**: list of file paths (by default). Can return list of complete file dictionaries, or lists of other data based on the "returns" param.
+**Returns**: list of file paths (by default). This is all the bot needs to send content to discord. Can optionally return list of complete file dictionaries (`returns: None`), or lists of other data based on the "returns" param.
+
+<details>
+<summary>File dict contents</summary>
+
+- file_path: full file path string
+- file_format: format without leading period
+- file_name: file name including extension
+- file_data: original or decoded data when applicable
+
+</details>
 
 ---
 
