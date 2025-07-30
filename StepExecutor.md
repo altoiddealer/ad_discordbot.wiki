@@ -168,12 +168,15 @@ Prompts the user for input via Discord message interaction.
 | Parameter  | Value Type  | Description | Default  |
 |--------|---------|---------|---------|
 | prompt | string | The message the bot will send to the user | "Please respond." |
-| type | string | Valid values: `text`, `file` | |
+| type | string | Valid values: `select`, `text`, `file` | |
 | timeout | int | How long it should wait to receive the input before cancelling | 60 |
+| options | list/dict | **required if `type: select`**.  Can be a list of values, or key value pairs (key will be display name), or a list of dicts with `{'label': "The Label", 'value': "My value"}, ...` | |
 
 **Returns** 
 
 - if **type** is "text": string
+
+- if **type** is "select": the selected value.
 
 - if **type** is "file":  dictionary with keys:
 
