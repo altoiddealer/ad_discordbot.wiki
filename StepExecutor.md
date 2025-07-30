@@ -83,6 +83,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
 | **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
+| **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
 | **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
 | **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
@@ -712,6 +713,31 @@ The `input_data` param can be any of the following:
 
 Reduces tediousness and complexity for expected interactions.
 
+---
+
+### `call_imggen`
+
+Executes the standardized internal workflow for the average "txt2img / img2img" API request. This step may work for other similar endpoints / user cases - if not, use **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_api)**, **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)**, etc.
+
+API client > tracks progress > (optional) save output > returns dictionaries of file data.
+
+To send results to Discord:
+- This step can be the last step in a "run_workflow" Tag (the results will be sent at the end of the Task).
+- Or, follow it up with a **`send_content`** step.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
+| endpoint_name | string | (required) the name of the endpoint. `endpoint` may be used alternatively. |  |
+| input_data | dict | The payload to send. If omitted, the last step result is used. | \<last step result\> |
+| message | string | (optional) The message to print in the progress tracking embed | "Generating" |
+| file_path | string | (optional) If provided, will save the output to disk. Path relative to '/outputs' | '' |
+| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values from this dict key | 'file_path' |
+
+**Returns**: list of file paths (by default). Can return list of complete file dictionaries, or lists of other data based on the "returns" param.
+
+---
+
 ### `call_comfy`
 
 Posts prompt to a ComfyUI API client > tracks progress > saves outputs > returns output filepath(s).
@@ -731,8 +757,9 @@ To send results to Discord:
 | file_path | string | (optional) path relative to '/outputs' | '' |
 | unload_models | string | (optional) Unloads all models, before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
 | free_memory | string | (optional) Frees up memory(?) before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
+| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values from this dict key | 'file_path' |
 
-**Returns**: list of filenames
+**Returns**: list of file paths (by default). Can return list of complete file dictionaries, or lists of other data based on the "returns" param.
 
 ---
 
