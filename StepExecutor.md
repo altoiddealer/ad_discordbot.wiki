@@ -796,6 +796,19 @@ Use this to unload models and/or "free memory".
 
 ---
 
+### `comfy_delete_nodes`
+
+Deletes specified nodes from a ComfyUI payload and reroutes/cleans up the references.
+
+| Parameter  | Value Type  | Description | Default  |
+|-----------|----------------|-------------------------------------------|----------|
+| input_data | dict | The ComfyUI payload. If omitted, the last step result is used. | \<last step result\> |
+| delete_nodes | list of strings | List of _meta["title"] strings to delete. Be sure to edit them to unique names if you only want to delete some of a same node type! | [] |
+
+**Returns**: the updated payload
+
+---
+
 ## Other Steps
 
 ### `decode_base64`
