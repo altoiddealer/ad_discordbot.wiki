@@ -73,6 +73,8 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
 | **[return](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
 | **[format](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#format)** | Creates a string or python object depending on usage.  Accepts `{placeholder syntax}` to resolve values into the string. |
+| **[dict](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#dict)** | Creates a dictionary, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
+| **[list](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#list)** | Creates a list, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
 | **[type](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#type)** | Converts the input data to a specified target type. |
 | **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
 | **[map](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#map)** | Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value |
@@ -426,6 +428,40 @@ Result is a python list
 Result is the string `"Robby is a great friend"`
 
 **Returns**: The result of this step.
+
+---
+
+### `dict`
+
+Make a dict, typically from stored variables.
+
+Unlike the **`format`** step, you can work with non-JSON serializable objects (bytes, etc).
+
+Example usage:
+
+```
+- dict:
+    bytes: "{my_saved_image_bytes}"
+    filename: "{my_saved_filename}"
+```
+
+**Returns**: The dictionary, with resolved placeholders.
+
+---
+
+### `list`
+
+Make a list.  Unlike the **`format`** step, you can collect non-JSON serializable objects (bytes, etc).
+
+Example usage:
+
+```
+- list:
+  - "{my_saved_base64_string}"
+  - "{another_base64_string}"
+```
+
+**Returns**: The list, with resolved placeholders.
 
 ---
 
