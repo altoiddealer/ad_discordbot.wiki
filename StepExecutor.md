@@ -158,7 +158,7 @@ Refer to the **List of valid operators** (accordion menu in "if" step, above).
       operator: ==
       value2: active
       steps:
-        - send_content: "**Status**: Pending"
+        - send_content: "**Status**: Active"
     elif:
       value1: status
       operator: ==
