@@ -59,6 +59,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | Step Name | Description |
 |--------|---------|
 | **[if](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#if)** | Conditionally execute steps if condition evaluates to **`True`**. |
+| **[if_group](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#if_group)** | Similar to "if" step, but also supports **elif** and **else**. |
 | **[group](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[run_workflow](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#run_workflow)** | Runs a predefined workflow (a sub-StepExecutor) |
@@ -109,7 +110,7 @@ Refer to the **List of valid operators** (accordion menu below), and the correct
 <details>
 <summary>List of valid operators</summary>
 
-**These must be strings (in quotes) - e.g. `"="`**
+**These must be strings (some values require quotes) - e.g. `"!="`**
 
 Operator | Description
 -- | --
@@ -132,6 +133,43 @@ notexists | True if value1 (string key) does not exist in the context dictionary
 </details>
 
 **Returns**: If True, returns the final step result from the "steps".  If False, returns the current "result" (last step result).
+
+---
+
+### `if_group`
+
+Like the **`if`** step, but also supports **elif** and **else** logic.
+
+This step is formatted as a dictionary, where **if** / **elif** (optional) / **else** are nested dictionaries.
+
+- **if** and **elif** are formatted same as the **if step** above.
+
+- **else** is expected to simply be a list of steps, optionally nested in a "steps" key.
+
+Refer to the **List of valid operators** (accordion menu in "if" step, above).
+
+<details>
+<summary>Example usage for if_group</summary>
+
+```
+- if_group:
+    if:
+      value1: status
+      operator: ==
+      value2: active
+      steps:
+        - send_content: "**Status**: Pending"
+    elif:
+      value1: status
+      operator: ==
+      value2: pending
+      steps:
+        - send_content: "**Status**: Pending"
+    else:
+      - send_content: "**Status**: Unknown"
+```
+
+**Returns**: Returns the final step result from whichever condition block is executed.
 
 ---
 
