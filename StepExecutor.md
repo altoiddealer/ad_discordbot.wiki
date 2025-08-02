@@ -58,6 +58,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 
 | Step Name | Description |
 |--------|---------|
+| **[if](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#if)** | Conditionally execute steps if condition evaluates to **`True`**. |
 | **[group](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
 | **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
 | **[run_workflow](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#run_workflow)** | Runs a predefined workflow (a sub-StepExecutor) |
@@ -91,6 +92,48 @@ Allows gracefully handling exceptions without aborting StepExecutor
 ---
 
 ## Iterative Steps
+
+### `if`
+
+Evaluates a condition, typically by comparing two values, and executes the steps if evalues to **`True`**.
+
+Refer to the **List of valid operators** (accordion menu below), and the correct usage of these parameters should make sense.
+
+| Parameter  | Value Type  | Description | Default  |
+|--------|---------|---------|---------|
+| value1 | Any | The value to check | |
+| operator | string | (optional) If not provided, the last step result is passed in. Use `null` to run without any input. | \<last step result\> |
+| value2 | Any | Usually the second value to compare value1 against. Optional in some cases (`exists`, `notexists`, `isnone`, `isnotnone`, etc) | `None` |
+| steps | list | **Steps** to be executed if condition evaluates **`True`** | `[]` |
+
+<details>
+<summary>List of valid operators</summary>
+
+**These must be strings (in quotes) - e.g. `"="`**
+
+Operator | Description
+-- | --
+= / == | True if value1 is equal to value2
+!= | True if value1 is not equal to value2
+\> | True if value1 is greater than value2
+< | True if value1 is less than value2
+\>= | True if value1 is greater than or equal to value2
+<= | True if value1 is less than or equal to value2
+beginswith | True if value1 is a string starting with value2
+endswith | True if value1 is a string ending with value2
+contains | True if value2 exists in value1 (string, list, dict keys, etc.)
+type | True if type of value1 matches value2 (e.g., "str", "list", "dict")
+len / length | True if length of value1 equals value2
+isnone | True if value1 is None
+isnotnone | True if value1 is not None
+exists | True if value1 (string key) exists in the context dictionary
+notexists | True if value1 (string key) does not exist in the context dictionary
+
+</details>
+
+**Returns**: If True, returns the final step result from the "steps".  If False, returns the current "result" (last step result).
+
+---
 
 ### `group`
 
