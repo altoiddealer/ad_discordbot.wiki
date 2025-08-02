@@ -98,6 +98,8 @@ Executes multiple step sequences in parallel, each defined as a list of steps.
 
 Each item in the config is a list of steps (a sub-workflow), which is executed in parallel with others.
 
+Any changes to "context" in each branch will not be reflected instantly, but will be captured/merged into the original context to be available in subsequent steps.
+
 **Config**: sub-lists of Steps sequences (any **Steps**)
 
 **Returns**: A `list` of results from each parallel sub-sequence
@@ -107,6 +109,8 @@ Each item in the config is a list of steps (a sub-workflow), which is executed i
 ### `for_each`
 
 Runs a sub-**StepExecutor** for each item in a list or each key-value pair in a dict.
+
+Any changes to "context" in this iteration will be captured and available in subsequent steps.
 
 | Options | Option Description |
 |--------|---------|
@@ -135,6 +139,8 @@ Runs a sub-**StepExecutor** for each item in a list or each key-value pair in a 
 ```
 
 </details>
+
+**Returns**: a list of all the last step results from each loop
 
 ---
 
