@@ -169,6 +169,8 @@ Refer to the **List of valid operators** (accordion menu in "if" step, above).
       - send_content: "**Status**: Unknown"
 ```
 
+</details>
+
 **Returns**: Returns the final step result from whichever condition block is executed.
 
 ---
