@@ -140,7 +140,7 @@ notexists | True if value1 (string key) does not exist in the context dictionary
 
 Like the **`if`** step, but also supports **elif** and **else** logic.
 
-This step is formatted as a dictionary, where **if** / **elif** (optional) / **else** are nested dictionaries.
+This step is formatted as a list of dictionaries; configs for **if** / **elif** (optional) / **else**.  It's formatted as a list so that multiple **elif** can be chained.
 
 - **if** and **elif** are formatted same as the **if step** above.
 
@@ -153,19 +153,25 @@ Refer to the **List of valid operators** (accordion menu in "if" step, above).
 
 ```
 - if_group:
-    if:
+  - if:
       value1: status
       operator: ==
       value2: active
       steps:
         - send_content: "**Status**: Active"
-    elif:
+  - elif:
       value1: status
       operator: ==
       value2: pending
       steps:
         - send_content: "**Status**: Pending"
-    else:
+  - elif:
+      value1: status
+      operator: ==
+      value2: cancelled
+      steps:
+        - send_content: "**Status**: Cancelled"
+  - else:
       - send_content: "**Status**: Unknown"
 ```
 
