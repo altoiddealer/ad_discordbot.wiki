@@ -70,6 +70,7 @@ command_name | string | ✅ Yes | The name of the slash command (without the lea
 description | string | ❌ No | A brief description shown in Discord’s UI
 options | list | ❌ No | A list of input options (parameters) the user will fill out
 steps | list | ❌ No | Main execution steps to run after all inputs are collected
+allow_dm | bool | ❌ No | Allows the command to be used via DM (default: `false`)
 queue_to | string | ❌ No | Queue name to send the task to (gen_queue, normal_queue, etc.)
 
 ### Options – Input Parameters
