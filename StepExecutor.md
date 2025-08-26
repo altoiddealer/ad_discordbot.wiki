@@ -85,6 +85,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
 | **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
+| **[load_llmmodel](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#load_llmmodel)** | For TGWUI integrated installs only. Loads or unloads LLM Model. |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
 | **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
@@ -801,6 +802,32 @@ The `input_data` param can be any of the following:
 | file_key | string | The key name that the endpoint expects the file to be nested in. (`'<key>': '<the file dict>'`). | 'file' |
 
 **Returns**: The response body (one file upload) or a list of response bodies (multiple files uploaded)
+
+---
+
+## Text Generation WebUI Steps
+
+Applicable for TGWUI-Integrated installations of this bot
+
+---
+
+### `load_llmmodel`
+
+Loads an LLM Model by name. Will raise `ValueError` if the name is invalid!
+
+**Does not accept other model loading arguments**. Recommended to pre-configure your model settings [as described here](https://github.com/altoiddealer/ad_discordbot/wiki/getting-started#text-generation-webui)
+
+Name `'None'` will temporarily unload the current model (`'None'` string - not actual Nonetype `null`).
+
+For persistent model unloading, use **`/llmmodel`** command.
+
+**Example to load a model:**
+
+`- load_llmmodel: "gemma-3-4b-it-Q4_K_S.gguf"`
+
+**Example to temporarily unload current model:**
+
+`- load_llmmodel: "None"`
 
 ---
 
