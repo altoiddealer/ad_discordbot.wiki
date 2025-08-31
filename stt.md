@@ -20,5 +20,3 @@ The bot can now be configured to listen in Voice channels and send text transcri
 3. Use the command **`/toggle_stt`** to actually toggle the feature on and off.
 
 4. Users who **do not** want their speech transcribed to text can use the command **`/stt_blacklist`**.  Users on the blacklist will be ignored by the STT processing
-
-<img width="1054" height="170" alt="Screenshot 2025-08-31 082318" src="https://github.com/user-attachments/assets/7e4c9b8f-8c5f-41da-ad57-1291031158de" />
