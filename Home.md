@@ -16,6 +16,7 @@
 | [Dynamic Prompting](./dynamic-prompting)      | Allows random or combinatorial prompts. Supports deep wildcard directory structures |
 | [Bot Variables](./variables)      | Special phrases in {this syntax} can dynamically format values in your prompt |
 | [TTS Output](./tts-output)              | Reply in voice channel, and/or with audio file           |
+| [STT Processing](./stt)              | The bot can transcribe from voice channels via [whisper](https://github.com/openai/whisper) |
 | [Image Models](./image-models) | Filter and dynamically apply parameters to Img Models fetched via API |
 | [Post Active Settings](./post-active-settings) | Automatically share all the bot's settings in a dedicated channel |
 | [Starboard](./starboard)                              | Send a copy of liked image to starboard channel               |
