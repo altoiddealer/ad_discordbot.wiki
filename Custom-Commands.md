@@ -58,9 +58,15 @@ For example, if your options are:
 
 ---
 
-## Slash Commands Configuration
+## Slash Commands
 
-**Note:** There are a few subtle differences here compared to the [Context Commands](#context-commands-configuration) config block.
+These commands are invoked by typing `/command_name` in the text box in Discord's UI.
+
+You can define many options to include in these commands, supporting innumerable use cases, and really it's just awesome to say the least.
+
+### Configuration
+
+**Note:** There are a few subtle differences here compared to the [Context Commands Configuration](#configuration-1) block.
 
 <img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
 
@@ -93,9 +99,15 @@ steps | list | ❌ No | Optional preprocessing steps to perform on the user's in
 
 ---
 
-## Context Commands Configuration
+## Context Commands
 
-**Note:** There are a few subtle differences here compared to the [Slash Commands](#slash-commands-configuration) config block.
+These commands are invoked by right-clicking a Message or User in Discord's UI.
+
+The [discord.Message](https://discordpy.readthedocs.io/en/stable/api.html#discord.Message) or [discord.User](https://discordpy.readthedocs.io/en/stable/api.html#discord.User) object is passed into the Steps processing. Any components (attachments, text, ID's, etc) can be accessed and used.
+
+### Configuration
+
+**Note:** There are a few subtle differences here compared to the [Slash Commands Configuration](#configuration) block.
 
 <img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
 
