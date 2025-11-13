@@ -1,6 +1,6 @@
 ## Simple Config, Powerful Commands!
 
-The Custom Commands allows you to create your own slash commands via a simple config file, without having to write complex code.
+The Custom Commands allows you to create your own slash _**and**_ context commands via a simple config file, without having to write complex code.
 
 - Designed with the [APIs System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-All-APIs) in mind
 
@@ -20,9 +20,9 @@ The Custom Commands allows you to create your own slash commands via a simple co
 
 1. On startup the config file is read and command definitions are parsed
 
-2. It generates Python functions with correct signatures using `inspect` and dynamically creates `discord.app_commands`.
+2. The bot script generates Python functions and dynamically creates/registers the `discord.app_commands`.
 
-3. When a user invokes a custom command, their input is optionally pre-processed via steps (e.g. saving files, parsing text).
+3. When a user invokes a custom command, their input can be optionally pre-processed via steps (e.g. saving files, parsing text).
 
 4. Finally, the main steps block is run to perform the core function of the command (e.g. running a generation pipeline, sending a file, etc.)
 
