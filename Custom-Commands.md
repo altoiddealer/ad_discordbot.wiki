@@ -1,3 +1,5 @@
+**NEW** - both **slash commands** (`/my_command`) AND **context commands** (_right click a discord message_ > `my_command`) are now supported!
+
 ## Simple Config, Powerful Commands!
 
 The Custom Commands allows you to create your own slash _**and**_ context commands via a simple config file, without having to write complex code.
