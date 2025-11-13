@@ -1,4 +1,4 @@
-**NEW** - both **slash commands** (`/my_command`) AND **context commands** (_right click a discord message_ > `my_command`) are now supported!
+**NEW** - Both **[Slash Commands](#slash-commands)** (`/my_command`) AND **[Context Commands](context-commands)** (_right click a discord message_ > `my_command`) types are now supported!
 
 ## Simple Config, Powerful Commands!
 
@@ -109,11 +109,9 @@ The [discord.Message](https://discordpy.readthedocs.io/en/stable/api.html#discor
 
 **Note:** There are a few subtle differences here compared to the [Slash Commands Configuration](#configuration) block.
 
-<img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
+<img width="717" height="121" alt="Screenshot 2025-11-12 205733" src="https://github.com/user-attachments/assets/1d314ba2-8c93-4bec-8c94-cd64c5151c8a" />
 
-### Top-Level Context Command Fields
-
-The top-level fields for your **`context_commands:`** list:
+Here are all the fields available to define commands in the **`context_commands:`** list:
 
 Field | Type | Required | Description
 -- | -- | -- | --
@@ -135,3 +133,34 @@ You can create **Message** and **User** types.
 - **Discord has a strict limit for bots, which is merely 5 of each type**.
 
 - You may have to disable some of the bot's native commands in [config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml)
+
+### Accessing Message and User objects
+
+When the Context Command is invoked, it will proceed to the defined **`steps`** which are handled by [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor)
+
+[StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor) will initialize with the Message / User object as the "input data" - meaning you can immediately fetch value(s) using [extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_key), [extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_values), etc.
+
+[StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor) will also initialize with a reference to the Message / User object in it's [Context Dictionary](https://github.com/altoiddealer/ad_discordbot/wiki/stepexecutor#save_as-string) - so you can easily access values in later Steps via something like `{message.content}` (this will resolve into the raw text in the Message), or `{user.id}`, etc.
+
+**Message type commands include extra conveniences:**
+
+- A "cleaned" version of the main text (@mentions resolved to actual names instead of IDs, etc) from the Message will be included in the Context dictionary, and can be accessed such as `{text}`
+
+- All attachments will be included in the Context dictionary, under keys such as `attachment_0` (the first attachment), `attachment_1`, and so on.
+
+Each of these attachment dictionaries will have identical structure as what the [prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#prompt_user) step collects.  This makes it easy to use attachments for a variety of use cases without having to perform extra preprocessing steps - its already handled!
+
+```
+attachment_0 = 
+{
+    "file_dict": {                     # "file_dict" is a value ready to for a "files" payload, to upload to an API
+        "image": {                     # 'image' is example value - will be dynamic (string)
+            "file": file_obj,          # io.BytesIO object
+            "filename": filename,      # filename without extension (string)
+            "content_type": mime_type} # mime type ex: 'image/png' (string)
+        },
+    "bytes": <bytes>,        # raw bytes
+    "file_format": "png"     # file format
+    "filename": "my_image"   # filename without extension (string)
+}
+```
