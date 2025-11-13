@@ -58,13 +58,15 @@ For example, if your options are:
 
 ---
 
-## Configuration
+## Slash Commands Configuration
+
+**Note:** There are a few subtle differences here compared to the [Context Commands](#context-commands-configuration) config block.
 
 <img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
 
-### Top-Level Command Fields
+### Top-Level Slash Command Fields
 
-The top-level fields for your **`commands:`** list:
+The top-level fields for your **`slash_commands:`** list:
 
 Field | Type | Required | Description
 -- | -- | -- | --
@@ -77,7 +79,7 @@ queue_to | string | ❌ No | Queue name to send the task to (gen_queue, normal_q
 
 ### Options – Input Parameters
 
-Each custom command can define input options, defined inside the **`options:`** list.
+Each custom slash command can define input options, defined inside the **`options:`** list.
 
 Field | Type | Required | Description
 -- | -- | -- | --
@@ -89,3 +91,35 @@ choices | list/dict | ❌ No | Optional list of fixed choices (Can be a simple l
 default | Any | ❌ No | Optional default value for options where `required: false` and user does not provide input.)
 steps | list | ❌ No | Optional preprocessing steps to perform on the user's input before main steps execution (See [StepExecutor](https://github.com/altoiddealer/ad_discordbot/wiki/stepexecutor)
 
+---
+
+## Context Commands Configuration
+
+**Note:** There are a few subtle differences here compared to the [Slash Commands](#slash-commands-configuration) config block.
+
+<img width="1141" alt="Screenshot 2025-07-07 211803" src="https://github.com/user-attachments/assets/f767e760-7045-4360-825a-00b2ef5d0f90" />
+
+### Top-Level Context Command Fields
+
+The top-level fields for your **`context_commands:`** list:
+
+Field | Type | Required | Description
+-- | -- | -- | --
+command_name | string | ✅ Yes | The name of the context command
+description | string | ❌ No | A brief description shown in Discord’s UI
+target_type | string | ❌ No | Valid options are **`message`** (default) or **`user`**. **See important details in section below this chart**
+steps | list | ❌ No | Main execution steps to run after all inputs are collected
+allow_dm | bool | ❌ No | Allows the command to be used via DM (default: `false`)
+queue_to | string | ❌ No | Queue name to send the task to (gen_queue, normal_queue, etc.)
+
+### Target Types for Context Commands
+
+You can create **Message** and **User** types.
+
+- **Message** type is invoked by right-clicking a Message. This is very useful since Text, Attachments, and all other elements of the Message will be passed into the processing Steps execution.
+
+- **User** type is invoked by clicking on a User in the Users list. _This option is available but has not been thoroughly tested._
+
+- **Discord has a strict limit for bots, which is merely 5 of each type**.
+
+- You may have to disable some of the bot's native commands in [config.yaml](https://github.com/altoiddealer/ad_discordbot/blob/main/settings_templates/config.yaml)
