@@ -8,7 +8,7 @@
 | ----------------------------------------------------- | ------------------------------------------------------------ |
 | [Flexible Universal API System](./apis)  | Run virtually any API-enabled software with bot features  |
 | [Commands](./commands) | **/Slash Commands** and **Context Menu Commands** (right click menu) |
-| [Custom Commands](./custom-commands) | Easily create your own slash commands! |
+| [Custom Commands](./custom-commands) | Easily create your own slash _**and**_ context commands! |
 | [StepExecutor](./stepexecutor) | Step-based processing used in growing number of features (APIs / Commands / Workflows) |
 | [Custom character properties](./custom-character-properties)  | Add depth/functionality to your characters  |
 | [Custom Behaviors](./behaviors)                 | Settings which can truly bring your character to life!  |
