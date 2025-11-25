@@ -86,7 +86,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
 | **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
 | **[load_llmmodel](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#load_llmmodel)** | For TGWUI integrated installs only. Loads or unloads LLM Model. |
-| **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
+| **[call_imggen](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
 | **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
 | **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
