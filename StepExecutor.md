@@ -89,6 +89,7 @@ Allows gracefully handling exceptions without aborting StepExecutor
 | **[call_imggen](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
 | **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
 | **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
+| **[comfy_delete_nodes](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#comfy_delete_nodes)** | Delete nodes from a ComfyUI payload |
 | **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
 
 ---
