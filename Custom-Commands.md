@@ -52,7 +52,7 @@ For example, if your options are:
 
 `input_data: "{prompt}"` → resolves to the user's entered prompt
 
-`file: "{ref_image}"` → resolves to the saved filename or processed result of the attachment
+`file: "{ref_image}"` → resolves to the discord attachment (or any processed results, such as `file_name` returned from a "save" step)
 
 **These context key values will also automatically resolve into payloads which utilize the [Payload Injection System](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Payload-Injection)**
 
