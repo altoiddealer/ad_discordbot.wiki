@@ -36,7 +36,7 @@ Can override what is typically returned by a Step.
 - `"data"` (default) the Step result
 - `"input"` the original input to the Step
 - `"context"` the entire stored context dictionary
-- `"a key name"` If the step result is a dict, you can return a top-level key value from it.  For deeper values just use [extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_key)
+- `"a key name"` If the step result is a dict, you can return a top-level key value from it.  For deeper values just use [extract_key](#extract_key)
 
 ### `log` (bool)
 
@@ -58,39 +58,39 @@ Allows gracefully handling exceptions without aborting StepExecutor
 
 | Step Name | Description |
 |--------|---------|
-| **[if](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#if)** | Conditionally execute steps if condition evaluates to **`True`**. |
-| **[if_group](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#if_group)** | Similar to "if" step, but also supports **elif** and **else**. |
-| **[group](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
-| **[for_each](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
-| **[run_workflow](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#run_workflow)** | Runs a predefined workflow (a sub-StepExecutor) |
-| **[prompt_user](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#prompt_user)** | Prompts the user for input via Discord message interaction. |
-| **[send_content](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#send_content)** | Sends text or files to the Discord interaction channel. |
-| **[load_data_file](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#load_data_file)** | Loads a data file as a dictionary |
-| **[save](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#save)** | Saves input data to a file |
-| **[offload](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#offload)** | Releases the current Task from it's queue, freeing up a slot for another Task. |
-| **[pass](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
-| **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
-| **[extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
-| **[set_context](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_context)** | Sets arbitrary key values into the Context dict |
-| **[set_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
-| **[return](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
-| **[format](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#format)** | Creates a string or python object depending on usage.  Accepts `{placeholder syntax}` to resolve values into the string. |
-| **[dict](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#dict)** | Creates a dictionary, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
-| **[list](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#list)** | Creates a list, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
-| **[type](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#type)** | Converts the input data to a specified target type. |
-| **[cast](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
-| **[map](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#map)** | Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value |
-| **[regex](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#regex)** | Extracts text from an input string using a regular expression pattern. It returns the first captured group if one exists, or the entire match if not. |
-| **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_api)** | Performs an API call, and returns the result. |
-| **[poll_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
-| **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
-| **[upload_files](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#upload_files)** | Specialized method for uploading multipart form payloads |
-| **[load_llmmodel](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#load_llmmodel)** | For TGWUI integrated installs only. Loads or unloads LLM Model. |
-| **[call_imggen](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
-| **[call_comfy](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_comfy)** | Simplifies execution of ComfyUI prompts |
-| **[free_comfy_memory](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#free_comfy_memory)** | Unload models and/or free up memory |
-| **[comfy_delete_nodes](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#comfy_delete_nodes)** | Delete nodes from a ComfyUI payload |
-| **[decode_base64](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
+| **[if](#if)** | Conditionally execute steps if condition evaluates to **`True`**. |
+| **[if_group](#if_group)** | Similar to "if" step, but also supports **elif** and **else**. |
+| **[group](#group)** | Executes multiple step sequences in parallel, each defined as a list of steps. |
+| **[for_each](#for_each)** | Runs a sub-StepExecutor for each item in a list or each key-value pair in a dict. |
+| **[run_workflow](#run_workflow)** | Runs a predefined workflow (a sub-StepExecutor) |
+| **[prompt_user](#prompt_user)** | Prompts the user for input via Discord message interaction. |
+| **[send_content](#send_content)** | Sends text or files to the Discord interaction channel. |
+| **[load_data_file](#load_data_file)** | Loads a data file as a dictionary |
+| **[save](#save)** | Saves input data to a file |
+| **[offload](#offload)** | Releases the current Task from it's queue, freeing up a slot for another Task. |
+| **[pass](#pass)** | Does nothing. Can be useful when you simply want to use a meta parameter |
+| **[extract_key](#extract_key)**  | Retrieves a nested value from a data structure (dicts/lists) based on a specified path |
+| **[extract_values](#extract_values)** | Applies `extract_key` to build a new dictionary using user-defined key names for the extracted values. |
+| **[set_context](#set_context)** | Sets arbitrary key values into the Context dict |
+| **[set_key](#set_key)** | Sets a value within a data structure (dicts/lists) based on a specified path |
+| **[return](#return)** | Helpful for passing a specific variable from saved Context as input to the next step. |
+| **[format](#format)** | Creates a string or python object depending on usage.  Accepts `{placeholder syntax}` to resolve values into the string. |
+| **[dict](#dict)** | Creates a dictionary, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
+| **[list](#list)** | Creates a list, ideal to work with `{placeholder syntax}` for non-JSON serializable objects |
+| **[type](#type)** | Converts the input data to a specified target type. |
+| **[cast](#cast)** | Like `type` except it can convert multiple dictionary value types at once. |
+| **[map](#map)** | Transforms each element of a list into a dict. The key name can be arbitrary, or set by a dynamic context value |
+| **[regex](#regex)** | Extracts text from an input string using a regular expression pattern. It returns the first captured group if one exists, or the entire match if not. |
+| **[call_api](#call_api)** | Performs an API call, and returns the result. |
+| **[poll_api](#poll_api)** | Like `call_api` except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped. |
+| **[track_progress](#track_progress)** | Polls an endpoint while sending a progress Embed to discord. |
+| **[upload_files](#upload_files)** | Specialized method for uploading multipart form payloads |
+| **[load_llmmodel](#load_llmmodel)** | For TGWUI integrated installs only. Loads or unloads LLM Model. |
+| **[call_imggen](#call_imggen)** | Simplifies execution of [main ImgGen](https://github.com/altoiddealer/ad_discordbot/wiki/APIs-%E2%80%90-Bot-API-Functions) API requests |
+| **[call_comfy](#call_comfy)** | Simplifies execution of ComfyUI prompts |
+| **[free_comfy_memory](#free_comfy_memory)** | Unload models and/or free up memory |
+| **[comfy_delete_nodes](#comfy_delete_nodes)** | Delete nodes from a ComfyUI payload |
+| **[decode_base64](#decode_base64)** | Decodes a Base64-encoded string into raw bytes |
 
 ---
 
@@ -288,7 +288,7 @@ Prompts the user for input via Discord message interaction.
 
   - `filename` the filename without extension (string)
 
-  - **Tip**: use [extract_values](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#extract_values) to capture the `bytes` and `file_format`, to use in a [save](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#save) step)
+  - **Tip**: use [extract_values](#extract_values) to capture the `bytes` and `file_format`, to use in a [save](#save) step)
 
   - **Tip**: Passing the bytes into a **`save`** step can be useful for further processing (getting a file path to send to an API, etc).
 
@@ -840,7 +840,7 @@ Reduces tediousness and complexity for expected interactions.
 
 ### `call_imggen`
 
-Executes the standardized internal workflow for the average "txt2img / img2img" API request. This step may work for other similar endpoints / user cases - if not, use **[call_api](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#call_api)**, **[track_progress](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor/#track_progress)**, etc.
+Executes the standardized internal workflow for the average "txt2img / img2img" API request. This step may work for other similar endpoints / user cases - if not, use **[call_api](#call_api)**, **[track_progress](#track_progress)**, etc.
 
 API client > tracks progress > (optional) save output > returns dictionaries of file data.
 
@@ -926,7 +926,8 @@ Deletes specified nodes from a ComfyUI payload and reroutes/cleans up the refere
 | Parameter  | Value Type  | Description | Default  |
 |-----------|----------------|-------------------------------------------|----------|
 | input_data | dict | The ComfyUI payload. If omitted, the last step result is used. | \<last step result\> |
-| delete_nodes | list of strings | List of _meta["title"] strings to delete. Be sure to edit them to unique names if you only want to delete some of a same node type! | [] |
+| delete_nodes | int or str or list of either | Node(s) to delete, which can be an ID (int or str) or a _meta["title"] string, or a list which can be mixed input types. Ignores Node Class - only use Meta title if referencing by name. | [] |
+| delete_until | int or str or list of either | (optional) If provided, the mode will change to a recursive downstream deletion starting at every `delete_nodes` node, which will persistently delete nodes and reroute connections until encountering a `delete_until` node (which will NOT be deleted). The logic will branch out from nodes with multiple output connections, so be sure to consider this when defining these stop condition nodes. **This method can have unexpected results, especially if any deleted nodes has multiple inputs on a single slot. Recommended to drag-drop one of your output images into ComfyUI to check that node deletions/re-routings were handled as desired!** | [] |
 
 **Returns**: the updated payload
 
