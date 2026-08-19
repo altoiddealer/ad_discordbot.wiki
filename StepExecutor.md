@@ -730,6 +730,7 @@ Polling may stop because a duration or call/message limit has been reached, beca
 | `use_ws` | bool | (optional) Controls whether polling is performed using HTTP requests or the Client's Websocket. The Client must be properly configured for Websocket use. | `False` |
 | `response_filter` | dict | (Websocket only) First-pass filter determining which websocket messages should be passed to subsequent response processing. Messages that do not match are ignored. | `None` |
 | `completion_condition` | dict | (optional) A condition which, when matched against an accepted response, terminates polling. If only the presence of a key is important rather than its value, assign `"*"` as the value. | `None` |
+| `post_cancel_on_completion` | bool | (optional) If the API Client has a configured "Cancel" endpoint, it will be called upon a `completion_condition`. Intended use case is to stop execution early for specific cases. | `False` |
 
 **Websocket `response_filter`**
 
@@ -777,6 +778,7 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
 | `eta_key` | string | (optional) Uses `extract_key` to extract an ETA value. If specified, the Discord Embed will include the ETA. | |
 | `message` | string | (optional) Message displayed in the Discord progress Embed. | `"Generating"` |
 | `completion_condition` | dict | (optional) A condition which, when matched against an accepted response, terminates polling. If only the presence of a key is important rather than its value, assign `"*"` as the value. | |
+| `post_cancel_on_completion` | bool | (optional) If the API Client has a configured "Cancel" endpoint, it will be called upon a `completion_condition`. Intended use case is to stop execution early for specific cases. | `False` |
 | `use_ws` | bool | Controls whether polling is performed using HTTP or the Client's Websocket. | `False` |
 | `response_filter` | dict | (Websocket only) First-pass filter determining which websocket messages are passed to progress processing and other response handlers. | `None` |
 
@@ -925,7 +927,8 @@ To send results to Discord:
 | `message`           | string         | (optional) The message to print in the progress tracking embed.                                                                                                | `"Generating"`       |
 | `outputs`           | list           | (optional) List of ComfyUI history output keys to collect, such as `images`, `gifs`, `audio`, or `text`. Output keys depend on the nodes used by the workflow. | `['images']`         |
 | `output_node_ids`   | list           | (optional) List of ComfyUI node IDs to collect outputs from. Node IDs may be integers or strings. If omitted, outputs from all nodes are considered.           | All nodes            |
-| `completed_node_id` | integer/string | (optional) If provided, execution tracking will stop when this node has executed.                                                                              | `None`               |
+| `completed_node_id` | integer/string | (optional) If provided, execution tracking will stop when this node has executed. | `None`               |
+| `post_cancel_on_completion` | bool | (optional) "Cancel" endpoint will be called upon `completed_node_id` or `completion_condition`. Intended use case is to stop execution early. Ensure you "Cancel" endpoint is configured. | `False` |
 | `file_path`         | string         | (optional) Path relative to `/outputs` where file outputs will be saved.                                                                                       | `''`                 |
 | `unload_models`     | string         | (optional) Unloads all models before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                             | `None`               |
 | `free_memory`       | string         | (optional) Frees memory before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                                   | `None`               |
