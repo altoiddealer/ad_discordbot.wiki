@@ -712,51 +712,78 @@ Performs an API call, and returns the result.
 
 ### `poll_api`
 
-Like **`call_api`** except that it repeatedly calls the API, collecting each result to a list which is returned after polling is stopped.
+Like **`call_api`**, except that it repeatedly calls the API or listens for API responses until polling is stopped.
+
+`poll_api` provides the **generic polling layer**. Responses are first passed through the polling response filter, after which specialized processing may be performed with the outputs.
+
+Polling may stop because a duration or call/message limit has been reached, because a completion condition has been matched, or because polling is otherwise terminated.
 
 **Uses same parameters as `call_api` with a few additions**
 
-| Parameter  | Value Type  | Description | Default  |
-|-----------|----------------|-------------------------------------------|----------|
+| Parameter | Value Type | Description | Default |
+|-----------|------------|-------------|---------|
 | | | **All of the parameters for `call_api` are applicable here, additionally:** | |
-| input_data | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | \<last step result\> |
-| return_values | dict | A dict where keys are output keys, and values are paths to extract values from the response, using the same mechanism/syntax as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor#extract_key)** (dot/bracket notation) |  |
-| interval | float | How frequently (in seconds) to call the API | 1.0 |
-| duration | int | If specified, will stop polling after the given timeframe | -1 (not factored) |
-| num_yields | int | If specified, will stop polling after the given number of API calls | -1 (not factored) |
+| `input_data` | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | `<last step result>` |
+| `interval` | float | How frequently (in seconds) to call the API when using HTTP polling. | `1.0` |
+| `duration` | int | (optional) Stop polling after the specified number of seconds. | `-1` (not factored) |
+| `num_yields` | int | (optional) Stop polling after the specified number of API calls/responses. | `-1` (not factored) |
+| `use_ws` | bool | (optional) Controls whether polling is performed using HTTP requests or the Client's Websocket. The Client must be properly configured for Websocket use. | `False` |
+| `response_filter` | dict | (Websocket only) First-pass filter determining which websocket messages should be passed to subsequent response processing. Messages that do not match are ignored. | `None` |
+| `completion_condition` | dict | (optional) A condition which, when matched against an accepted response, terminates polling. If only the presence of a key is important rather than its value, assign `"*"` as the value. | `None` |
 
-**Returns**: A list of the results from the API calls, dependent on the Endpoint configuration / extra API Endpoint parameters included.
+**Websocket `response_filter`**
+
+For Websocket polling, `response_filter` is the **first-pass filter** applied to incoming messages. It determines which message types and/or data are relevant enough to be processed further.
+
+For example:
+
+```yaml
+response_filter:
+  type: [progress, executed]
+  data:
+    prompt_id: "{prompt_id}"
+```
+
+This means:
+
+- Messages whose `type` is not `progress` or `executed` are ignored.
+- Messages whose `data` does not contain the required `prompt_id` are ignored.
+- Matching messages are passed to the subsequent response-processing layers.
+
+This filtering occurs before specialized handling such as progress updates, output collection, or completion detection.
+
+**Returns:** A list of responses accepted by the polling layer, subject to the configured response filtering and polling termination conditions. Specialized processing may additionally extract or collect values from these responses.
 
 ---
 
 ### `track_progress`
 
-Polls an endpoint while sending a progress Embed to discord.
+Polls an endpoint while sending progress updates to Discord.
 
-Like **`poll_api`** except specialized for purpose of tracking progress from a previous or concurrent **`call_api`** step.
+`track_progress` is a **specialized polling operation** built on top of the generic `poll_api` behavior. Its primary purpose is to extract progress information from accepted polling responses and update a Discord progress Embed.
 
-If `max_key` is specified, progress is interpreted as a step count and normalized as (progress / max). Otherwise, progress is assumed to be a float between 0.0 and 1.0.
- 
+For Websocket polling, incoming messages are first processed by the generic `response_filter`. Responses accepted by that filter are then available to the progress-processing layer.
+
+If `max_key` is specified, progress is interpreted as a step count and normalized as `(progress / max)`. Otherwise, progress is assumed to be a float between `0.0` and `1.0`.
+
 **Uses same parameters as `call_api` and `poll_api` with a few additions**
 
-| Parameter  | Value Type  | Description | Default  |
-|-----------|----------------|-------------------------------------------|----------|
+| Parameter | Value Type | Description | Default |
+|-----------|------------|-------------|---------|
 | | | **All of the parameters for `call_api` and `poll_api` are applicable here, additionally:** | |
-| input_data | Any | (optional) The input value to send to the API. **If not specified, defaults to `None`** | `None` |
-| progress_key | string | Uses same mechanism as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor#extract_key)** (dot/bracket notation) to get the progress value from API response | "progress" |
-| max_key | string | (optional) Also uses extract_key. If applicable, should return the maximum value of "progress" | |
-| eta_key | string | (optional) Also uses extract_key. If applicable, discord embed will include the ETA value. | |
-| message | string | (optional) Message for the discord embed | "Generating" |
-| completion_condition | dict | A data structure which must be matched in a response to signify that the progress being tracked is completed. **If only the presence of a key is important (not it's value), assign value as "*" (string)** | |
-| use_ws | bool | Controls whether the polling method is via http or the Client's Websocket (which must be properly configured in Client config) | False |
-| type_filter | list of strings | (Websocket only) Message types to be analyzed. Types not in the list are ignored. | `["progress", "executed"]` |
-| data_filter | dict | (Websocket only) Required key-values in the **data** field. | `None` |
-
+| `input_data` | Any | (optional) The input value to send to the API. If not specified, defaults to `None`. | `None` |
+| `progress_key` | string | Uses the same mechanism as **[extract_key](https://github.com/altoiddealer/ad_discordbot/wiki/StepExecutor#extract_key)** (dot/bracket notation) to extract the progress value from an accepted API response. | `"progress"` |
+| `max_key` | string | (optional) Uses `extract_key` to extract the maximum progress value. When specified, progress is calculated as `progress / max`. | |
+| `eta_key` | string | (optional) Uses `extract_key` to extract an ETA value. If specified, the Discord Embed will include the ETA. | |
+| `message` | string | (optional) Message displayed in the Discord progress Embed. | `"Generating"` |
+| `completion_condition` | dict | (optional) A condition which, when matched against an accepted response, terminates polling. If only the presence of a key is important rather than its value, assign `"*"` as the value. | |
+| `use_ws` | bool | Controls whether polling is performed using HTTP or the Client's Websocket. | `False` |
+| `response_filter` | dict | (Websocket only) First-pass filter determining which websocket messages are passed to progress processing and other response handlers. | `None` |
 
 <details>
 <summary>Complete Websocket example including a call_api step</summary>
 
-```
+```yaml
 - call_api:
     api_name: ComfyUI
     endpoint_name: Prompt
@@ -764,19 +791,31 @@ If `max_key` is specified, progress is interpreted as a step count and normalize
     input_data:
       prompt: "{prompt}"
   save_as: prompt_id
+
 - track_progress:
     client_name: ComfyUI
-    progress_key: data.value # Required. dot notation gets the value nested in "data"
-    max_key: data.max        # Optional. If applicable, should return the maximum value of "progress".
-    eta_key: null            # Optional. If applicable, discord embed will include the ETA value.
-    message: Generating a video # message for the discord embed
-    completion_condition:       # Optional: All key/values must be matched to stop fetching progress
+
+    # Progress extraction
+    progress_key: data.value
+    max_key: data.max
+    eta_key: null
+    message: Generating a video
+
+    # Stop polling when this response is received
+    completion_condition:
       type: executed
-      data: {prompt_id: "{prompt_id}"}
-    # websocket exclusive values
-    use_ws: True
-    type_filter: [progress, executed]   # ignores other message types
-    data_filter: {prompt_id: "{prompt_id}"} # must '.get()' these key/values
+      data:
+        prompt_id: "{prompt_id}"
+
+    # Websocket polling
+    use_ws: true
+
+    # First-pass response filter.
+    # Only matching messages are passed to response processing.
+    response_filter:
+      type: [progress, executed]
+      data:
+        prompt_id: "{prompt_id}"
 ```
 
 </details>
