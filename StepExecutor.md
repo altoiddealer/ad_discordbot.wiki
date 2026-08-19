@@ -872,34 +872,45 @@ To send results to Discord:
 
 ### `call_comfy`
 
-Posts prompt to a ComfyUI API client > tracks progress > saves outputs > returns output filepath(s).
+Posts a prompt to a ComfyUI API client, tracks execution progress, collects the requested outputs, and returns the results in the requested format.
 
 To send results to Discord:
-- This step can be the last step in a "run_workflow" Tag (the results will be sent at the end of the Task).
-- Or, follow it up with a **`send_content`** step.
 
-| Parameter  | Value Type  | Description | Default  |
-|-----------|----------------|-------------------------------------------|----------|
-| client_name | string | (required) the name of the API client (in `all_apis` list). `client` may be used alternatively. |  |
-| input_data | dict | The payload to send to ComfyUI. If omitted, the last step result is used. | \<last step result\> |
-| message | string | (optional) The message to print in the progress tracking embed | "Generating" |
-| outputs | list | (optional) List of key names to return output from, such as 'gifs' (same key for videos), etc | ['images'] |
-| output_node_ids | list | (optional) List of integers, the node IDs to return outputs from | (all nodes with outputs) |
-| completed_node_id | integer | (optional) If provided, will stop and return output as soon as this node has results | None |
-| file_path | string | (optional) path relative to '/outputs' | '' |
-| unload_models | string | (optional) Unloads all models, before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
-| free_memory | string | (optional) Frees up memory(?) before and/or after prompt is executed. Valid: `before`, `after`, `both` | None |
-| returns | string | (optional) Instead of returning a list of dictionaries, will return a list of values for the specified dict key | 'file_path' |
+- This step can be the last step in [Custom Commands](../custom-commands), or `run_workflow` Tag (the results will be sent at the end of the Task).
+- Or, follow it up with a **[send_content](#send_content)** step.
 
-**Returns**: list of file paths (by default). This is all the bot needs to send content to discord. Can optionally return list of complete file dictionaries (`returns: None`), or lists of other data based on the "returns" param.
+| Parameter           | Value Type     | Description                                                                                                                                                    | Default              |
+| ------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `client_name`       | string         | (required) The name of the API client (in the `all_apis` list). `client` may be used alternatively.                                                            |                      |
+| `input_data`        | dict           | The payload to send to ComfyUI. If omitted, the last step result is used.                                                                                      | `<last step result>` |
+| `message`           | string         | (optional) The message to print in the progress tracking embed.                                                                                                | `"Generating"`       |
+| `outputs`           | list           | (optional) List of ComfyUI history output keys to collect, such as `images`, `gifs`, `audio`, or `text`. Output keys depend on the nodes used by the workflow. | `['images']`         |
+| `output_node_ids`   | list           | (optional) List of ComfyUI node IDs to collect outputs from. Node IDs may be integers or strings. If omitted, outputs from all nodes are considered.           | All nodes            |
+| `completed_node_id` | integer/string | (optional) If provided, execution tracking will stop when this node has executed.                                                                              | `None`               |
+| `file_path`         | string         | (optional) Path relative to `/outputs` where file outputs will be saved.                                                                                       | `''`                 |
+| `unload_models`     | string         | (optional) Unloads all models before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                             | `None`               |
+| `free_memory`       | string         | (optional) Frees memory before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                                   | `None`               |
+| `return_type`       | string         | (optional) Determines how collected outputs are returned. Valid values: `file_path`, `file`, `value`, `raw`, `none`.                                           | `file_path`          |
+
+#### `return_type`
+
+- **`file_path`** — Returns a list of saved file paths. This is the default and is the format normally used when sending generated files to Discord.
+- **`file`** — Returns a list of complete file dictionaries containing the saved file information.
+- **`value`** — Returns the output values directly, such as text generated by a ComfyUI node.
+- **`raw`** — Returns the collected ComfyUI output information, including the node ID, output key, and original output value. Intended for advanced workflows.
+- **`none`** — Executes the workflow without returning any collected outputs. This can be useful for workflows where the generated result is not needed by the Step Executor.
+
+When using `return_type: file_path` or `return_type: file`, the selected outputs must be file-producing outputs. Value-based outputs such as `text` should use `return_type: value` or `return_type: raw`.  For mixed outputs, use **`value`** or **`raw`** and get nested values by following up with **[extract_key](#extract_key)** or **[extract_values](#extract_values)**
+
+**Returns:** A list containing the results in the format specified by `return_type`. By default, output is a list of file paths suitable for sending to Discord.
 
 <details>
 <summary>File dict contents</summary>
 
-- file_path: full file path string
-- file_format: format without leading period
-- file_name: file name including extension
-- file_data: original or decoded data when applicable
+- `file_path`: full file path string
+- `file_format`: format without leading period
+- `file_name`: file name including extension
+- `file_data`: original or decoded data when applicable
 
 </details>
 
