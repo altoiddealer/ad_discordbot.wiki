@@ -724,9 +724,9 @@ Polling may stop because a duration or call/message limit has been reached, beca
 |-----------|------------|-------------|---------|
 | | | **All of the parameters for `call_api` are applicable here, additionally:** | |
 | `input_data` | Any | (optional) The input value to send to the API. If not specified, the current "Step Result" will be used as input. | `<last step result>` |
-| `interval` | float | How frequently (in seconds) to call the API when using HTTP polling. | `1.0` |
+| `interval` | float | How frequently (in seconds) to call the API when using HTTP polling. Has no effect on WebSocket message delivery, which is immediate. | `1.0` |
 | `duration` | int | (optional) Stop polling after the specified number of seconds. | `-1` (not factored) |
-| `num_yields` | int | (optional) Stop polling after the specified number of API calls/responses. | `-1` (not factored) |
+| `num_yields` | int | (optional) Stop polling after the specified number of accepted API responses. For HTTP polling, this counts accepted responses; for WebSocket polling, this counts accepted messages. | `-1` (not factored) |
 | `use_ws` | bool | (optional) Controls whether polling is performed using HTTP requests or the Client's Websocket. The Client must be properly configured for Websocket use. | `False` |
 | `response_filter` | dict | (Websocket only) First-pass filter determining which websocket messages should be passed to subsequent response processing. Messages that do not match are ignored. | `None` |
 | `completion_condition` | dict | (optional) A condition which, when matched against an accepted response, terminates polling. If only the presence of a key is important rather than its value, assign `"*"` as the value. | `None` |
@@ -752,6 +752,14 @@ This means:
 - Matching messages are passed to the subsequent response-processing layers.
 
 This filtering occurs before specialized handling such as progress updates, output collection, or completion detection.
+
+**WebSocket message delivery**
+
+Unlike HTTP polling, WebSocket polling is event-driven rather than interval-based. Every incoming message that passes the response_filter is yielded immediately, without buffering or delivery throttling.
+
+The duration and timeout parameters still apply:
+- duration limits the total polling time.
+- timeout limits the time without an accepted WebSocket message.
 
 **Returns:** A list of responses accepted by the polling layer, subject to the configured response filtering and polling termination conditions. Specialized processing may additionally extract or collect values from these responses.
 
