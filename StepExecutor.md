@@ -933,14 +933,14 @@ To send results to Discord:
 | `client_name`       | string         | (required) The name of the API client (in the `all_apis` list). `client` may be used alternatively.                                                            |                      |
 | `input_data`        | dict           | The payload to send to ComfyUI. If omitted, the last step result is used.                                                                                      | `<last step result>` |
 | `message`           | string         | (optional) The message to print in the progress tracking embed.                                                                                                | `"Generating"`       |
-| `outputs`           | list           | (optional) List of ComfyUI history output keys to collect, such as `images`, `gifs`, `audio`, or `text`. Output keys depend on the nodes used by the workflow. | `['images']`         |
+| `outputs`           | list           | (optional) List of ComfyUI history output keys to collect, such as `images`, `gifs`, `audio`, or `text`. Output keys depend on the nodes used by the workflow. | `['images', 'text', 'audio', 'video', 'animated']`         |
 | `output_node_ids`   | list           | (optional) List of ComfyUI node IDs to collect outputs from. Node IDs may be integers or strings. If omitted, outputs from all nodes are considered.           | All nodes            |
 | `completed_node_id` | integer/string | (optional) If provided, execution tracking will stop when this node has executed. | `None`               |
 | `post_cancel_on_completion` | bool | (optional) "Cancel" endpoint will be called upon `completed_node_id` or `completion_condition`. Intended use case is to stop execution early. Ensure you "Cancel" endpoint is configured. | `False` |
 | `file_path`         | string         | (optional) Path relative to `/outputs` where file outputs will be saved.                                                                                       | `''`                 |
 | `unload_models`     | string         | (optional) Unloads all models before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                             | `None`               |
 | `free_memory`       | string         | (optional) Frees memory before and/or after the prompt is executed. Valid values: `before`, `after`, `both`.                                                   | `None`               |
-| `return_type`       | string         | (optional) Determines how collected outputs are returned. Valid values: `file_path`, `file`, `value`, `raw`, `none`.                                           | `file_path`          |
+| `return_type`       | string         | (optional) Determines how collected outputs are returned. Valid values: `auto`, `file_path`, `file`, `value`, `raw`, `none`.                                           | `auto`          |
 
 #### `return_type`
 
